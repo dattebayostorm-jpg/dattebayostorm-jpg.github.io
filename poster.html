@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tenketsu One poster</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #2a2f3a; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tip { color: #cfd6e2; text-align: center; padding: 12px; font-size: 14px; }
+  .sheet { width: 210mm; height: 297mm; margin: 0 auto 24px; background: #07090d; color: #eef1f6;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: 22mm 18mm 16mm; text-align: center; position: relative; overflow: hidden; }
+  .orb { width: 62mm; height: 62mm; border-radius: 50%;
+    background: radial-gradient(circle at 34% 30%, #f0abfc 0%, #8b7cff 32%, #2a2f6b 62%, #0b1020 100%);
+    box-shadow: 0 0 30mm rgba(139,124,255,.45); }
+  h1 { font-size: 15mm; line-height: 1.05; margin: 8mm 0 3mm; letter-spacing: -.02em; }
+  h1 span { background: linear-gradient(90deg, #5ee0f0, #8b7cff 55%, #f0abfc); -webkit-background-clip: text;
+    background-clip: text; color: transparent; }
+  .lead { font-size: 6mm; color: #aab3c2; margin: 0 0 6mm; }
+  ul { list-style: none; padding: 0; margin: 0; font-size: 5.2mm; line-height: 1.7; color: #dfe5ee; }
+  ul li::before { content: "✓  "; color: #4ade80; }
+  .qr { background: #fff; border-radius: 6mm; padding: 4mm; width: 68mm; height: 68mm; }
+  .qr img { width: 100%; height: 100%; display: block; }
+  .scan { font-size: 5mm; color: #aab3c2; margin-top: 3mm; }
+  .url { font-size: 4.2mm; color: #5ee0f0; margin-top: 1.5mm; word-break: break-all; }
+  .foot { font-size: 3.6mm; color: #7d8797; }
+  @media print { body { background: none; } .tip { display: none; } .sheet { margin: 0; } }
+</style>
+</head>
+<body>
+<p class="tip">Print this page (Ctrl+P) on A4, with “Background graphics” turned on.</p>
+<div class="sheet">
+  <div>
+    <div class="orb" style="margin:0 auto" aria-hidden="true"></div>
+    <h1>The AI that <span>uses your PC</span></h1>
+    <p class="lead">Tenketsu One. Free for Windows and Android.</p>
+    <ul>
+      <li>Opens your apps and presses the buttons</li>
+      <li>Works in your Chrome, remembers you</li>
+      <li>Asks before anything risky</li>
+    </ul>
+  </div>
+  <div>
+    <div class="qr"><img id="qr" src="qr-site.svg" alt="QR code to tenketsusystems.gt.tc"></div>
+    <div class="scan">Scan to get it</div>
+    <div class="url" id="url">tenketsusystems.gt.tc</div>
+  </div>
+  <div class="foot">Built by a student · early release · free</div>
+</div>
+</body>
+</html>

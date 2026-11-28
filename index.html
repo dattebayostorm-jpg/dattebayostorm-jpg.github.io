@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tenketsu One: the free AI that uses your PC</title>
+<meta name="description" content="Tenketsu One is a free AI assistant for Windows, macOS, Linux and Android that messages people for you, works in your Chrome, researches, makes documents, controls your PC and runs daily routines, and asks before anything risky.">
+<link rel="canonical" href="https://dattebayostorm-jpg.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dattebayostorm-jpg.github.io/">
+<meta property="og:site_name" content="Tenketsu One">
+<meta property="og:title" content="Tenketsu One: the free AI that uses your PC">
+<meta property="og:description" content="Messages people, works in Chrome, researches, makes documents, controls your PC, runs routines. Asks before anything risky. Free for Windows, macOS, Linux + Android.">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Tenketsu One",
+ "description": "A free AI assistant for Windows, macOS, Linux and Android that uses your apps, your Chrome and your files, and asks before anything risky.",
+ "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 10, Windows 11, macOS 12+, Linux, Android 7+",
+ "url": "https://dattebayostorm-jpg.github.io/", "author": {"@type": "Organization", "name": "Tenketsu Systems", "url": "https://dattebayostorm-jpg.github.io/", "founder": {"@type": "Person", "name": "K Udith", "url": "https://dattebayostorm-jpg.github.io/about.html"}}, "downloadUrl": "https://github.com/dattebayostorm-jpg/tenketsu-one/releases/latest",
+ "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+</script>
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23f0abfc'/%3E%3Cstop offset='.45' stop-color='%237c83fd'/%3E%3Cstop offset='1' stop-color='%230e1726'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='28' fill='url(%23g)'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #07090d; --panel: #0f131b; --panel-2: #141a24; --line: #222a37;
+    --ink: #eef1f6; --ink-2: #aab3c2; --ink-3: #7d8797;
+    --cyan: #5ee0f0; --violet: #8b7cff; --pink: #f0abfc; --ok: #4ade80; --warn: #fbbf24;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body { overflow-x: hidden; }   /* the spinning ring's square box pokes out 2px when rotated */
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: .02em; color: var(--ink); }
+  .brand .dot { width: 22px; height: 22px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--pink), var(--violet) 45%, #0e1726 100%); }
+  nav a { color: var(--ink-2); margin-left: 18px; font-size: 15px; }
+  nav a:hover { color: var(--ink); text-decoration: none; }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding: 48px 0 64px; }
+  .eyebrow { color: var(--cyan); font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  h1 { font-size: clamp(34px, 5.2vw, 56px); line-height: 1.08; margin: 12px 0 18px; letter-spacing: -.02em; }
+  h1 .grad { background: linear-gradient(90deg, var(--cyan), var(--violet) 55%, var(--pink));
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--ink-2); font-size: 19px; max-width: 34em; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px;
+    font-weight: 600; font-size: 16px; border: 1px solid var(--line); color: var(--ink); background: var(--panel-2); }
+  .btn:hover { text-decoration: none; border-color: #36425a; }
+  .btn.primary { background: linear-gradient(135deg, var(--violet), #5b6cff); border-color: transparent; color: #fff; }
+  .meta { margin-top: 16px; color: var(--ink-3); font-size: 14px; }
+  .orb-stage { display: grid; place-items: center; }
+  .orb { width: min(320px, 70vw); aspect-ratio: 1; border-radius: 50%; position: relative;
+    background: radial-gradient(circle at 34% 30%, var(--pink) 0%, var(--violet) 32%, #2a2f6b 62%, #0b1020 100%);
+    box-shadow: 0 0 80px rgba(139,124,255,.35), inset -20px -30px 60px rgba(0,0,0,.55);
+    animation: breathe 6s ease-in-out infinite; }
+  .orb::after { content: ""; position: absolute; inset: -14px; border-radius: 50%;
+    border: 2px dashed rgba(94,224,240,.35); animation: spin 24s linear infinite; }
+  @keyframes breathe { 50% { transform: scale(1.035); box-shadow: 0 0 110px rgba(139,124,255,.5), inset -20px -30px 60px rgba(0,0,0,.55); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .orb, .orb::after { animation: none; } }
+
+  /* showcase: tabs of real tasks above the chat card */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab { border: 1px solid var(--line); background: var(--panel); color: var(--ink-2); border-radius: 999px;
+    padding: 7px 14px; font: 600 14px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; cursor: pointer; }
+  .tab:hover { color: var(--ink); border-color: #36425a; }
+  .tab[aria-selected="true"] { color: #fff; border-color: transparent; background: linear-gradient(135deg, var(--violet), #5b6cff); }
+  #demo { transition: opacity .25s ease; min-height: 170px; }
+  #demo.fade { opacity: 0; }
+  /* demo strip */
+  .demo { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
+    display: grid; grid-template-columns: auto 1fr; gap: 14px 18px; align-items: start; }
+  .bubble { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+  .who { color: var(--ink-3); font-size: 13px; font-weight: 600; padding-top: 11px; }
+  .steps-done { color: var(--ink-2); font-size: 15px; }
+  .steps-done span { color: var(--ok); }
+
+  section { padding: 56px 0; border-top: 1px solid #121722; }
+  h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 10px; letter-spacing: -.01em; }
+  .sub { color: var(--ink-2); margin: 0 0 28px; max-width: 40em; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .newbar { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid rgba(63,224,255,.45); background: rgba(63,224,255,.08); color: #bff5ff; font-size: 13.5px; }
+  .newbar:hover { text-decoration: none; border-color: #3fe0ff; }
+  .newbar b { color: #3fe0ff; letter-spacing: .08em; }
+  #new { background: radial-gradient(ellipse at 50% 0%, rgba(63,224,255,.10), transparent 60%); }
+  .newgrid { display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: center; }
+  .reactor { width: 100%; max-width: 300px; aspect-ratio: 1; margin: 0 auto; display: block; filter: drop-shadow(0 0 14px rgba(63,224,255,.55)); }
+  .reactor .r, .reactor .tk, .reactor .hx, .reactor .co { transform-origin: 100px 100px; transform-box: view-box; }
+  .reactor .r { fill: none; stroke: #3fe0ff; }
+  .reactor .r1 { stroke-width: 2; stroke-dasharray: 10 14; opacity: .75; animation: rspin 26s linear infinite; }
+  .reactor .r2 { stroke-width: 1; stroke-dasharray: 2 6; opacity: .6; animation: rspin 18s linear infinite reverse; }
+  .reactor .r3 { stroke-width: 4; stroke-dasharray: 46 18; opacity: .85; animation: rspin 12s linear infinite; }
+  .reactor .r4 { stroke-width: 1; opacity: .35; }
+  .reactor .tk { fill: none; stroke: #3fe0ff; stroke-width: 7; stroke-dasharray: 1 7.6; opacity: .45; animation: rspin 60s linear infinite reverse; }
+  .reactor .hx { fill: rgba(63,224,255,.12); stroke: #3fe0ff; stroke-width: 2; animation: rbreathe 3.2s ease-in-out infinite; }
+  .reactor .co { animation: rbreathe 3.2s ease-in-out infinite; }
+  @keyframes rspin { to { transform: rotate(360deg); } }
+  @keyframes rbreathe { 50% { transform: scale(1.08); opacity: .85; } }
+  @media (prefers-reduced-motion: reduce) { .reactor * { animation: none !important; } }
+  .card.holo { border-color: rgba(63,224,255,.3); background: linear-gradient(180deg, rgba(63,224,255,.06), var(--panel)); }
+  .card.holo .ic { color: #3fe0ff; }
+  .grid3.two { grid-template-columns: repeat(2, 1fr); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--ink-2); font-size: 15px; }
+  .ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; margin-bottom: 12px;
+    background: rgba(139,124,255,.14); color: var(--violet); font-weight: 700; }
+
+  /* install */
+  .install { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .ostabs { display: flex; gap: 6px; margin: 4px 0 10px; flex-wrap: wrap; }
+  .ostabs button { border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); padding: 6px 12px;
+    border-radius: 8px; font: inherit; font-size: 14px; cursor: pointer; }
+  .ostabs button[aria-selected="true"] { border-color: var(--cyan); color: var(--cyan); }
+  .ospane[hidden] { display: none; }
+  /* grid items default to min-width:auto, so the long one-line command stretched cards past a phone screen */
+  .install > *, .grid3 > *, .demo > * { min-width: 0; }
+  .card, .bubble { overflow-wrap: anywhere; }
+  ol.how { margin: 0; padding-left: 20px; color: var(--ink-2); }
+  ol.how li { margin: 8px 0; }
+  ol.how b { color: var(--ink); }
+  .code { display: flex; align-items: stretch; gap: 0; margin: 14px 0 6px; border: 1px solid var(--line);
+    border-radius: 12px; overflow: hidden; background: #05070a; }
+  .code code { flex: 1; padding: 12px 14px; font: 13.5px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace;
+    color: #d6e2ff; overflow-x: auto; white-space: nowrap; }
+  .code button { border: 0; border-left: 1px solid var(--line); background: var(--panel-2); color: var(--ink);
+    padding: 0 16px; font-weight: 600; cursor: pointer; font-size: 14px; }
+  .code button:hover { background: #1b2230; }
+  .small { color: var(--ink-3); font-size: 14px; }
+  .qrbox { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; margin-top: 8px; }
+  .qrbox img { width: 150px; height: 150px; background: #fff; border-radius: 12px; padding: 6px; }
+
+  .note { border-left: 3px solid var(--warn); background: rgba(251,191,36,.06); padding: 12px 16px; border-radius: 0 10px 10px 0;
+    color: var(--ink-2); margin-top: 18px; font-size: 15px; }
+  .safe li { margin: 8px 0; color: var(--ink-2); }
+  .safe li b { color: var(--ink); }
+
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--ink-2); margin: 10px 0 0; }
+
+  footer { border-top: 1px solid #121722; padding: 32px 0 48px; color: var(--ink-3); font-size: 14px; }
+  footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 24px; gap: 24px; }
+    .orb-stage { order: -1; }
+    .orb { width: 180px; }
+    .grid3, .grid3.two, .newgrid { grid-template-columns: 1fr; }
+    .install { grid-template-columns: 1fr; }
+    nav a:not(.keep) { display: none; }
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 0 16px; }
+    .qrbox { grid-template-columns: 1fr; }
+    .demo { grid-template-columns: 1fr; }
+    .who { padding-top: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#"><span class="dot" aria-hidden="true"></span>Tenketsu One</a>
+    <nav>
+      <a href="about.html">Founder &amp; Lab</a>
+      <a href="#what">What it does</a>
+      <a href="#guide">Install guide</a>
+      <a href="#android">Android</a>
+      <a class="keep" href="https://github.com/dattebayostorm-jpg/tenketsu-one">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <a class="newbar" href="#guide"><b>NEW</b> Now on macOS + Linux, with a holographic HUD and live voice →</a>
+      <div class="eyebrow">Free · Windows · macOS · Linux · Android</div>
+      <h1>The AI that <span class="grad">actually uses your PC</span>.</h1>
+      <p class="lead">Tenketsu One doesn't just answer. It talks with you live, messages people for you, works in your Chrome, researches, makes documents, controls your whole PC and runs your daily routines. Before anything risky, it asks.</p>
+      <div class="cta">
+        <a class="btn primary" href="#guide" id="heroInstall">Install for free</a>
+        <a class="btn" href="#android">Get the Android app</a>
+      </div>
+      <p class="meta">Early release by <a href="about.html">Tenketsu Systems</a>, founded by 13-year-old K Udith in Hyderabad. Free, no account needed.</p>
+    </div>
+    <div class="orb-stage"><div class="orb" role="img" aria-label="Tenketsu One orb"></div></div>
+  </div>
+
+  <div class="show" aria-label="Things Tenketsu One does">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="demo" id="demo" aria-live="polite">
+      <div class="who">You</div>
+      <div class="bubble" id="d-ask"></div>
+      <div class="who">Tenketsu One</div>
+      <div>
+        <div class="bubble" id="d-reply"></div>
+        <p class="steps-done" id="d-steps"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="new">
+  <div class="wrap">
+    <h2>New: an Iron Man-style HUD that talks back</h2>
+    <p class="sub">Version 2026.11.27.2. Already installed? Run the install command again to update.</p>
+    <div class="newgrid">
+      <svg class="reactor" viewBox="0 0 200 200" role="img" aria-label="Tenketsu One's arc-reactor home screen">
+        <defs><radialGradient id="cg"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#3fe0ff"/><stop offset="1" stop-color="#3fe0ff" stop-opacity="0"/></radialGradient></defs>
+        <circle class="r r1" cx="100" cy="100" r="86"/>
+        <circle class="r r2" cx="100" cy="100" r="74"/>
+        <circle class="tk" cx="100" cy="100" r="66"/>
+        <circle class="r r3" cx="100" cy="100" r="56"/>
+        <circle class="r r4" cx="100" cy="100" r="44"/>
+        <polygon class="hx" points="100,70 126,85 126,115 100,130 74,115 74,85"/>
+        <circle class="co" cx="100" cy="100" r="22" fill="url(#cg)"/>
+      </svg>
+      <div class="grid3 two">
+        <div class="card holo"><div class="ic">◎</div><h3>Holographic HUD</h3><p>The whole app is now a hologram: an arc-reactor home screen, live CPU, memory and disk gauges, what it's working on right now, and a command-line chat. Five colours, including Iron Man red.</p></div>
+        <div class="card holo"><div class="ic">◖</div><h3>Talk to it live</h3><p>Real-time voice that sounds human, powered by Google Gemini Live. Interrupt it anytime, and it can do things while you talk: "open Spotify", "search this", "remind me at 6".</p></div>
+        <div class="card holo"><div class="ic">◉</div><h3>A buddy on your desktop</h3><p>A glowing orb with eyes sits on your desktop and shows what Tenketsu One is doing: thinking, working, done, or needs you. It falls asleep when you're away.</p></div>
+        <div class="card holo"><div class="ic">▣</div><h3>Full-screen overlay</h3><p>Press <b>Ctrl+Alt+H</b> or say "HUD on" for an Iron Man overlay across your whole screen. Clicks go straight through it, so you keep working.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p class="sub">One assistant for your whole digital life: 60+ tools, your apps, your browser and your phone.</p>
+    <div class="grid3">
+      <div class="card"><div class="ic">✉</div><h3>Messages people</h3><p>WhatsApp and Instagram DMs to the people you save. It types the message in their chat and sends only when you say yes.</p></div>
+      <div class="card"><div class="ic">◎</div><h3>Works in your Chrome</h3><p>Searches, compares, fills in forms and reads pages in your own logged-in tabs. It learns popular sites so it skips the clicking.</p></div>
+      <div class="card"><div class="ic">⌕</div><h3>Researches for you</h3><p>Live web search, deep research reports with sources, reading web pages and your own files and PDFs.</p></div>
+      <div class="card"><div class="ic">▤</div><h3>Makes documents</h3><p>Word documents, Excel sheets, PowerPoint decks, web pages and images, from one sentence.</p></div>
+      <div class="card"><div class="ic">⌘</div><h3>Controls your whole PC</h3><p>Apps, windows, volume, brightness, dark mode, Wi-Fi, Bluetooth, files, screenshots and installs. Risky ones ask first.</p></div>
+      <div class="card"><div class="ic">↻</div><h3>Uses any desktop app</h3><p>It reads each app's real buttons (on Windows, macOS and Linux) and clicks them. Do a task once, and next time it replays instantly.</p></div>
+      <div class="card"><div class="ic">◷</div><h3>Runs your routines</h3><p>Morning briefs, reminders, timers and scheduled jobs. Long goals run in the background and report back.</p></div>
+      <div class="card"><div class="ic">♥</div><h3>Knows you, gets better</h3><p>Remembers your projects, people and preferences on your PC, suggests next steps, and keeps a scoreboard of what it gets right.</p></div>
+      <div class="card"><div class="ic">◉</div><h3>Lives on your phone</h3><p>An Android app with a voice orb: talk to your PC from anywhere, plus alarms, timers, reminders, calls and music.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrap">
+    <h2>Install guide</h2>
+    <p class="sub">About 3 minutes. No admin rights, no account. Windows, macOS and Linux.</p>
+    <div class="install">
+      <div class="card">
+        <h3>1. Install it</h3>
+        <div class="ostabs" role="tablist" aria-label="Your computer">
+          <button type="button" role="tab" data-os="win" aria-selected="true">Windows</button>
+          <button type="button" role="tab" data-os="mac" aria-selected="false">macOS</button>
+          <button type="button" role="tab" data-os="linux" aria-selected="false">Linux</button>
+        </div>
+        <div class="ospane" data-os="win">
+          <ol class="how">
+            <li>Press <b>Start</b>, type <b>PowerShell</b>, and open it.</li>
+            <li>Paste this line and press <b>Enter</b>:</li>
+          </ol>
+          <div class="code"><code>irm https://github.com/dattebayostorm-jpg/tenketsu-one/releases/latest/download/install.ps1 | iex</code><button type="button" class="copy">Copy</button></div>
+          <p class="small">It installs Python if you don't have it, downloads about 360 MB, checks the file's SHA-256, then adds a <b>Tenketsu One</b> icon to your Desktop. Windows 10 or 11. <a href="https://github.com/dattebayostorm-jpg/tenketsu-one/releases/latest/download/install.ps1">Read the script</a>.</p>
+        </div>
+        <div class="ospane" data-os="mac" hidden>
+          <ol class="how">
+            <li>Press <b>⌘ Space</b>, type <b>Terminal</b>, and open it.</li>
+            <li>Paste this line and press <b>Return</b>:</li>
+          </ol>
+          <div class="code"><code>curl -fsSL https://github.com/dattebayostorm-jpg/tenketsu-one/releases/latest/download/install-mac.sh | bash</code><button type="button" class="copy">Copy</button></div>
+          <p class="small">macOS 12 or newer, Apple Silicon or Intel. It needs Python 3.10+ (it opens python.org for you if it's missing), checks the download's SHA-256 and adds <b>Tenketsu One</b> to your Applications. The first time, allow <b>Accessibility</b> and <b>Screen Recording</b> in System Settings → Privacy &amp; Security, so it can click and see for you. <a href="https://github.com/dattebayostorm-jpg/tenketsu-one/releases/latest/download/install-mac.sh">Read the script</a>.</p>
+        </div>
+        <div class="ospane" data-os="linux" hidden>
+          <ol class="how">
+            <li>Open a <b>Terminal</b>.</li>
+            <li>Paste this line and press <b>Enter</b>:</li>
+          </ol>
+          <div class="code"><code>curl -fsSL https://github.com/dattebayostorm-jpg/tenketsu-one/releases/latest/download/install.sh | bash</code><button type="button" class="copy">Copy</button></div>
+          <p class="small">Ubuntu, Debian, Mint, Fedora, Arch or openSUSE. It installs the desktop tools it needs (you type your password in your own terminal), adds <b>Tenketsu One</b> to your app menu and a <b>tenketsu</b> command. Works best on an X11 session. <a href="https://github.com/dattebayostorm-jpg/tenketsu-one/releases/latest/download/install.sh">Read the script</a>.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>2. Unlock everything (2 free keys)</h3>
+        <ol class="how">
+          <li>Without keys it can only chat. Get a free <b>NVIDIA</b> key (its main brain) at <a href="https://build.nvidia.com">build.nvidia.com</a> → <b>Get API Key</b>.</li>
+          <li>Get a free <b>Google Gemini</b> key (its eyes and its live voice) at <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a>.</li>
+          <li>Open <b>localhost:18765/v2/</b> → <b>Settings</b> → <b>Brains</b> → <b>Add key</b> for each. Keys stay on your computer. Tenketsu One also reminds you in its first reply.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>3. Add the Chrome extension (optional)</h3>
+        <ol class="how">
+          <li>Open <b>chrome://extensions</b> and turn on <b>Developer mode</b>.</li>
+          <li>Click <b>Load unpacked</b> and choose the <b>browser_ext</b> folder inside Tenketsu One's <b>app</b> folder (on Windows: <b>%LOCALAPPDATA%\Tenketsu\JARVIS\app\browser_ext</b>).</li>
+          <li>It pairs with Tenketsu One by itself.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>4. Try these first</h3>
+        <ol class="how">
+          <li><b>open calculator and work out 25 times 4</b></li>
+          <li><b>search lofi music on youtube</b> (needs the extension)</li>
+          <li><b>what do you know about me</b></li>
+          <li><b>how are you improving</b></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="android">
+  <div class="wrap">
+    <h2>Android app</h2>
+    <p class="sub">Talk to Tenketsu One by voice from your phone. It also sets alarms, timers and reminders, drafts messages for you to send, and plays music.</p>
+    <div class="install">
+      <div class="card">
+        <h3>Download</h3>
+        <div class="qrbox">
+          <img src="qr-android.svg" alt="QR code that downloads the Tenketsu One Android app">
+          <div>
+            <p class="small" style="margin-top:0">On a computer? Scan this with your phone's camera.</p>
+            <a class="btn primary" href="https://github.com/dattebayostorm-jpg/tenketsu-one/releases/latest/download/TenketsuOne-Android-2.2.apk">Download APK (28 MB)</a>
+            <p class="small">Android 7.0 or newer.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Connect it to your PC</h3>
+        <ol class="how">
+          <li>Open the APK and allow installing from your browser when Android asks.</li>
+          <li>On your PC, tell Tenketsu One: <b>phone remote on</b>. It shows an address and an 8-character code.</li>
+          <li>Type both into the app. The phone remembers your PC from then on.</li>
+        </ol>
+        <p class="small">The wake word is “Hey JARVIS”. It's off until you turn it on, and it listens only on your phone.</p>
+      </div>
+    </div>
+    <div class="note">This is a test build that isn't on the Play Store yet, so Android or Play Protect may warn you about an unknown app. That's expected for apps installed from a file.</div>
+  </div>
+</section>
+
+<section id="safety">
+  <div class="wrap">
+    <h2>Safe by design</h2>
+    <ul class="safe">
+      <li><b>Risky actions always ask you first:</b> sending, posting, deleting, buying, signing in.</li>
+      <li><b>It never types your passwords</b> or payment details.</li>
+      <li><b>Stop anytime:</b> press Esc, or the Stop button on screen.</li>
+      <li><b>Background tasks can't touch your screen</b> unless you allow it for that task.</li>
+      <li><b>Your data stays on your PC.</b> Only what you ask goes to the AI provider whose key you added.</li>
+    </ul>
+    <div class="note">Honest limits: it's an early release. It can misclick, misread a page, or get long multi-step tasks wrong. Check anything important, and please report what breaks.</div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Is it really free?</summary><p>Yes. Chat works with no key at all. The free NVIDIA and Google Gemini keys unlock the tools, and their free tiers are enough for normal use.</p></details>
+    <details><summary>Is the install command safe?</summary><p>The script is public on GitHub, so you can read it before running it. It downloads the release from GitHub and refuses to install if the file's SHA-256 doesn't match.</p></details>
+    <details><summary>Does it work on Mac or Linux?</summary><p>Yes, since 28 November 2026. macOS 12+ (Apple Silicon and Intel) and the main Linux distros. Pick your system in the install guide. Mac and Linux are newer than Windows, so tell us on GitHub if something doesn't work.</p></details>
+    <details><summary>How do I uninstall it?</summary><p>Delete the <b>%LOCALAPPDATA%\Tenketsu</b> folder and the Tenketsu One shortcuts. Uninstall the Android app like any other app.</p></details>
+    <details><summary>Something broke. Where do I tell you?</summary><p>Open an issue on <a href="https://github.com/dattebayostorm-jpg/tenketsu-one/issues">GitHub</a> with what you typed and what happened. Every report gets read.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <span>© 2026 Tenketsu Systems, Hyderabad, India · <a href="about.html">Founder &amp; Lab</a> · Free to use, all rights reserved.</span>
+    <span><a href="https://github.com/dattebayostorm-jpg/tenketsu-one">GitHub</a> · <a href="https://github.com/dattebayostorm-jpg/tenketsu-one/issues">Report a problem</a> · <a href="poster.html">Printable poster</a></span>
+  </div>
+</footer>
+
+<script>
+  // showcase: real things Tenketsu One does, one per tab; rotates until someone picks a tab
+  (function () {
+    var D = [
+      ["Live voice", "(speaking) hey, what's on today and play some lo-fi",
+       "You've got maths revision at 5. Lo-fi is playing on Spotify.",
+       ["heard you live (Gemini Live)", "checked your tasks", "opened Spotify and played lo-fi"]],
+      ["Messages", "message my sister on Instagram: I'll be home by 8",
+       "It's typed in her chat. Should I send it?",
+       ["opened her Instagram chat", "typed the message", "waiting for your OK before sending"]],
+      ["Browser", "find the cheapest 1 TB SSD on Amazon with 4+ stars",
+       "Here are the 3 cheapest with 4+ stars, open in your Chrome.",
+       ["opened Amazon in your Chrome", "searched and sorted by price", "read the ratings on the page"]],
+      ["Research", "deep research: best free AI APIs for students",
+       "Report ready: 6 options compared on free limits, speed and models, with sources.",
+       ["searched the web", "read the sources", "wrote the report with links"]],
+      ["Documents", "make a 6-slide PowerPoint on climate change for class",
+       "Saved Climate-Change.pptx with 6 slides.",
+       ["wrote the outline", "built the slides", "saved the file"]],
+      ["PC control", "set volume to 30%, turn on dark mode and open VS Code",
+       "Done: volume 30%, dark mode on, VS Code is open.",
+       ["changed the volume", "switched Windows to dark mode", "launched VS Code"]],
+      ["Routines", "every morning at 7, brief me on the news and my tasks",
+       "Scheduled. Your brief arrives at 7:00 AM every day.",
+       ["created a daily job", "news + your task list", "runs even when you're not chatting"]],
+      ["Apps", "open calculator and work out 9 times 8",
+       "9 times 8 is 72.",
+       ["opened Calculator", "pressed 9 × 8 =", "read 72 off the screen"]],
+      ["Phone", "(on Android) set a 10-minute timer and remind me to drink water",
+       "Timer set for 10 minutes, and I'll remind you to drink water.",
+       ["started the phone's timer", "added the reminder", "spoken out loud"]]
+    ];
+    var tabs = document.getElementById("tabs"), box = document.getElementById("demo"), i = 0, timer = null;
+    var ask = document.getElementById("d-ask"), rep = document.getElementById("d-reply"), st = document.getElementById("d-steps");
+    D.forEach(function (d, k) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "tab"; b.setAttribute("role", "tab"); b.textContent = d[0];
+      b.addEventListener("click", function () { stop(); show(k); });
+      tabs.appendChild(b);
+    });
+    function show(k) {
+      i = k;
+      [].forEach.call(tabs.children, function (t, n) { t.setAttribute("aria-selected", n === k ? "true" : "false"); });
+      box.classList.add("fade");
+      setTimeout(function () {
+        ask.textContent = D[k][1]; rep.textContent = D[k][2];
+        st.innerHTML = D[k][3].map(function (s) { return "<span>✓</span> " + s; }).join(" · ");
+        box.classList.remove("fade");
+      }, 180);
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    show(0);
+    if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      timer = setInterval(function () { show((i + 1) % D.length); }, 4500);
+    }
+  })();
+
+  (function () {
+    var tabs = document.querySelectorAll(".ostabs button"), panes = document.querySelectorAll(".ospane");
+    function pick(os) {
+      tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.os === os ? "true" : "false"); });
+      panes.forEach(function (p) { p.hidden = p.dataset.os !== os; });
+    }
+    tabs.forEach(function (t) { t.addEventListener("click", function () { pick(t.dataset.os); }); });
+    var ua = navigator.userAgent || "";
+    var os = /Macintosh|Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua) ? "mac" : (/Linux/.test(ua) && !/Android/.test(ua) ? "linux" : "win");
+    pick(os);
+    var hero = document.getElementById("heroInstall");
+    if (hero) hero.textContent = "Install on " + ({ win: "Windows", mac: "Mac", linux: "Linux" })[os];
+
+    document.querySelectorAll(".code .copy").forEach(function (btn) {
+      var cmd = btn.parentNode.querySelector("code");
+      btn.addEventListener("click", function () {
+        var text = cmd.textContent.trim();
+        var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1600); };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else { fallback(); }
+        function fallback() {
+          var r = document.createRange(); r.selectNodeContents(cmd);
+          var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+          try { document.execCommand("copy"); done(); } catch (e) { btn.textContent = "Press Ctrl+C"; }
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
