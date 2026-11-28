@@ -18,156 +18,119 @@
  "url": "https://dattebayostorm-jpg.github.io/", "author": {"@type": "Organization", "name": "Tenketsu Systems", "url": "https://dattebayostorm-jpg.github.io/", "founder": {"@type": "Person", "name": "K Udith", "url": "https://dattebayostorm-jpg.github.io/about.html"}}, "downloadUrl": "https://github.com/dattebayostorm-jpg/tenketsu-one/releases/latest",
  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
 </script>
-<meta name="theme-color" content="#07090d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23f0abfc'/%3E%3Cstop offset='.45' stop-color='%237c83fd'/%3E%3Cstop offset='1' stop-color='%230e1726'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='28' fill='url(%23g)'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23ededee' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%233fd0e0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #07090d; --panel: #0f131b; --panel-2: #141a24; --line: #222a37;
-    --ink: #eef1f6; --ink-2: #aab3c2; --ink-3: #7d8797;
-    --cyan: #5ee0f0; --violet: #8b7cff; --pink: #f0abfc; --ok: #4ade80; --warn: #fbbf24;
-    --radius: 16px;
+    --bg: #0a0a0b; --surface: #111113; --surface-2: #17171a; --line: #232327; --line-2: #2e2e33;
+    --ink: #ededee; --ink-2: #a1a1aa; --ink-3: #71717a; --accent: #3fd0e0; --ok: #4ade80; --warn: #e8b54a;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; overflow-x: hidden; }
-  body { overflow-x: hidden; }   /* the spinning ring's square box pokes out 2px when rotated */
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--cyan); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-  header.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: .02em; color: var(--ink); }
-  .brand .dot { width: 22px; height: 22px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, var(--pink), var(--violet) 45%, #0e1726 100%); }
-  nav a { color: var(--ink-2); margin-left: 18px; font-size: 15px; }
-  nav a:hover { color: var(--ink); text-decoration: none; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--accent); }
+  b { font-weight: 600; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
-  /* hero */
-  .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding: 48px 0 64px; }
-  .eyebrow { color: var(--cyan); font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-  h1 { font-size: clamp(34px, 5.2vw, 56px); line-height: 1.08; margin: 12px 0 18px; letter-spacing: -.02em; }
-  h1 .grad { background: linear-gradient(90deg, var(--cyan), var(--violet) 55%, var(--pink));
-    -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lead { color: var(--ink-2); font-size: 19px; max-width: 34em; }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px;
-    font-weight: 600; font-size: 16px; border: 1px solid var(--line); color: var(--ink); background: var(--panel-2); }
-  .btn:hover { text-decoration: none; border-color: #36425a; }
-  .btn.primary { background: linear-gradient(135deg, var(--violet), #5b6cff); border-color: transparent; color: #fff; }
-  .meta { margin-top: 16px; color: var(--ink-3); font-size: 14px; }
-  .orb-stage { display: grid; place-items: center; }
-  .orb { width: min(320px, 70vw); aspect-ratio: 1; border-radius: 50%; position: relative;
-    background: radial-gradient(circle at 34% 30%, var(--pink) 0%, var(--violet) 32%, #2a2f6b 62%, #0b1020 100%);
-    box-shadow: 0 0 80px rgba(139,124,255,.35), inset -20px -30px 60px rgba(0,0,0,.55);
-    animation: breathe 6s ease-in-out infinite; }
-  .orb::after { content: ""; position: absolute; inset: -14px; border-radius: 50%;
-    border: 2px dashed rgba(94,224,240,.35); animation: spin 24s linear infinite; }
-  @keyframes breathe { 50% { transform: scale(1.035); box-shadow: 0 0 110px rgba(139,124,255,.5), inset -20px -30px 60px rgba(0,0,0,.55); } }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce) { .orb, .orb::after { animation: none; } }
+  header.top { display: flex; align-items: center; justify-content: space-between; height: 64px; border-bottom: 1px solid var(--line); gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; letter-spacing: -.01em; }
+  .brand .dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ink); position: relative; }
+  .brand .dot::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--accent); }
+  nav { display: flex; gap: 22px; }
+  nav a { color: var(--ink-2); text-decoration: none; font-size: 14px; }
+  nav a:hover { color: var(--ink); }
 
-  /* showcase: tabs of real tasks above the chat card */
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-  .tab { border: 1px solid var(--line); background: var(--panel); color: var(--ink-2); border-radius: 999px;
-    padding: 7px 14px; font: 600 14px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; cursor: pointer; }
-  .tab:hover { color: var(--ink); border-color: #36425a; }
-  .tab[aria-selected="true"] { color: #fff; border-color: transparent; background: linear-gradient(135deg, var(--violet), #5b6cff); }
-  #demo { transition: opacity .25s ease; min-height: 170px; }
-  #demo.fade { opacity: 0; }
-  /* demo strip */
-  .demo { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
-    display: grid; grid-template-columns: auto 1fr; gap: 14px 18px; align-items: start; }
-  .bubble { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
-  .who { color: var(--ink-3); font-size: 13px; font-weight: 600; padding-top: 11px; }
-  .steps-done { color: var(--ink-2); font-size: 15px; }
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding: 72px 0 56px; }
+  .eyebrow { font: 500 12px/1 var(--mono); color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 20px; }
+  h1 { font-size: clamp(36px, 5.2vw, 58px); line-height: 1.04; letter-spacing: -.035em; font-weight: 600; margin: 0 0 20px; }
+  .lead { color: var(--ink-2); font-size: 18px; margin: 0 0 28px; max-width: 34em; }
+  .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 8px; border: 1px solid var(--line-2);
+         color: var(--ink); background: transparent; font: 500 15px var(--sans); text-decoration: none; cursor: pointer; }
+  .btn:hover { border-color: var(--ink-3); }
+  .btn.primary { background: var(--ink); color: #0a0a0b; border-color: var(--ink); }
+  .btn.primary:hover { background: #fff; }
+  .meta { color: var(--ink-3); font-size: 14px; margin-top: 22px; }
+
+  /* the product demo: a quiet app window */
+  .show { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .show::before { content: "tenketsu one"; display: block; padding: 10px 14px; font: 12px var(--mono); color: var(--ink-3); border-bottom: 1px solid var(--line); }
+  .tabs { display: flex; gap: 2px; padding: 8px 10px 0; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { background: none; border: 0; color: var(--ink-3); font: 13px var(--sans); padding: 6px 10px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+  .tab[aria-selected="true"] { color: var(--ink); background: var(--surface-2); }
+  .demo { padding: 18px 18px 22px; min-height: 232px; transition: opacity .18s; }
+  .demo.fade { opacity: 0; }
+  .who { font: 12px var(--mono); color: var(--ink-3); margin: 10px 0 6px; }
+  .who:first-child { margin-top: 0; }
+  .bubble { font-size: 15px; line-height: 1.5; }
+  #d-ask { color: var(--ink); }
+  #d-ask::before { content: "› "; color: var(--accent); font-family: var(--mono); }
+  #d-reply { color: var(--ink-2); }
+  .steps-done { margin: 12px 0 0; font: 12px/1.9 var(--mono); color: var(--ink-3); }
   .steps-done span { color: var(--ok); }
 
-  section { padding: 56px 0; border-top: 1px solid #121722; }
-  h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 10px; letter-spacing: -.01em; }
-  .sub { color: var(--ink-2); margin: 0 0 28px; max-width: 40em; }
+  section { padding: 80px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(26px, 3.2vw, 34px); letter-spacing: -.025em; font-weight: 600; margin: 0 0 10px; line-height: 1.15; }
+  .sub { color: var(--ink-2); margin: 0 0 36px; max-width: 40em; }
+  h3 { font-size: 16px; font-weight: 600; margin: 0 0 6px; letter-spacing: -.01em; }
 
-  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .newbar { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 6px 12px; border-radius: 999px;
-    border: 1px solid rgba(63,224,255,.45); background: rgba(63,224,255,.08); color: #bff5ff; font-size: 13.5px; }
-  .newbar:hover { text-decoration: none; border-color: #3fe0ff; }
-  .newbar b { color: #3fe0ff; letter-spacing: .08em; }
-  #new { background: radial-gradient(ellipse at 50% 0%, rgba(63,224,255,.10), transparent 60%); }
-  .newgrid { display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: center; }
-  .reactor { width: 100%; max-width: 300px; aspect-ratio: 1; margin: 0 auto; display: block; filter: drop-shadow(0 0 14px rgba(63,224,255,.55)); }
-  .reactor .r, .reactor .tk, .reactor .hx, .reactor .co { transform-origin: 100px 100px; transform-box: view-box; }
-  .reactor .r { fill: none; stroke: #3fe0ff; }
-  .reactor .r1 { stroke-width: 2; stroke-dasharray: 10 14; opacity: .75; animation: rspin 26s linear infinite; }
-  .reactor .r2 { stroke-width: 1; stroke-dasharray: 2 6; opacity: .6; animation: rspin 18s linear infinite reverse; }
-  .reactor .r3 { stroke-width: 4; stroke-dasharray: 46 18; opacity: .85; animation: rspin 12s linear infinite; }
-  .reactor .r4 { stroke-width: 1; opacity: .35; }
-  .reactor .tk { fill: none; stroke: #3fe0ff; stroke-width: 7; stroke-dasharray: 1 7.6; opacity: .45; animation: rspin 60s linear infinite reverse; }
-  .reactor .hx { fill: rgba(63,224,255,.12); stroke: #3fe0ff; stroke-width: 2; animation: rbreathe 3.2s ease-in-out infinite; }
-  .reactor .co { animation: rbreathe 3.2s ease-in-out infinite; }
-  @keyframes rspin { to { transform: rotate(360deg); } }
-  @keyframes rbreathe { 50% { transform: scale(1.08); opacity: .85; } }
-  @media (prefers-reduced-motion: reduce) { .reactor * { animation: none !important; } }
-  .card.holo { border-color: rgba(63,224,255,.3); background: linear-gradient(180deg, rgba(63,224,255,.06), var(--panel)); }
-  .card.holo .ic { color: #3fe0ff; }
+  /* feature list: numbered rows, not glowing cards */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); counter-reset: f; }
+  .grid3 .card { padding: 22px 22px 24px 0; border-bottom: 1px solid var(--line); counter-increment: f; }
+  .grid3 .card:not(:nth-child(3n+1)) { padding-left: 22px; border-left: 1px solid var(--line); }
+  .grid3 .card::before { content: counter(f, decimal-leading-zero); display: block; font: 12px var(--mono); color: var(--ink-3); margin-bottom: 14px; }
+  .grid3 .card p { color: var(--ink-2); font-size: 15px; margin: 0; }
   .grid3.two { grid-template-columns: repeat(2, 1fr); }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
-  .card h3 { margin: 0 0 6px; font-size: 18px; }
-  .card p { margin: 0; color: var(--ink-2); font-size: 15px; }
-  .ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; margin-bottom: 12px;
-    background: rgba(139,124,255,.14); color: var(--violet); font-weight: 700; }
+  .grid3.two .card:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
+  .grid3.two .card:nth-child(even) { padding-left: 22px; border-left: 1px solid var(--line); }
 
-  /* install */
-  .install { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .ostabs { display: flex; gap: 6px; margin: 4px 0 10px; flex-wrap: wrap; }
-  .ostabs button { border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); padding: 6px 12px;
-    border-radius: 8px; font: inherit; font-size: 14px; cursor: pointer; }
-  .ostabs button[aria-selected="true"] { border-color: var(--cyan); color: var(--cyan); }
+  .install { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .install .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; min-width: 0; }
+  .ostabs { display: inline-flex; gap: 2px; margin: 6px 0 14px; padding: 3px; border: 1px solid var(--line); border-radius: 8px; }
+  .ostabs button { border: 0; background: none; color: var(--ink-3); padding: 5px 12px; border-radius: 6px; font: 13px var(--sans); cursor: pointer; }
+  .ostabs button[aria-selected="true"] { background: var(--surface-2); color: var(--ink); }
   .ospane[hidden] { display: none; }
-  /* grid items default to min-width:auto, so the long one-line command stretched cards past a phone screen */
-  .install > *, .grid3 > *, .demo > * { min-width: 0; }
-  .card, .bubble { overflow-wrap: anywhere; }
-  ol.how { margin: 0; padding-left: 20px; color: var(--ink-2); }
-  ol.how li { margin: 8px 0; }
-  ol.how b { color: var(--ink); }
-  .code { display: flex; align-items: stretch; gap: 0; margin: 14px 0 6px; border: 1px solid var(--line);
-    border-radius: 12px; overflow: hidden; background: #05070a; }
-  .code code { flex: 1; padding: 12px 14px; font: 13.5px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace;
-    color: #d6e2ff; overflow-x: auto; white-space: nowrap; }
-  .code button { border: 0; border-left: 1px solid var(--line); background: var(--panel-2); color: var(--ink);
-    padding: 0 16px; font-weight: 600; cursor: pointer; font-size: 14px; }
-  .code button:hover { background: #1b2230; }
-  .small { color: var(--ink-3); font-size: 14px; }
-  .qrbox { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; margin-top: 8px; }
-  .qrbox img { width: 150px; height: 150px; background: #fff; border-radius: 12px; padding: 6px; }
-
-  .note { border-left: 3px solid var(--warn); background: rgba(251,191,36,.06); padding: 12px 16px; border-radius: 0 10px 10px 0;
-    color: var(--ink-2); margin-top: 18px; font-size: 15px; }
-  .safe li { margin: 8px 0; color: var(--ink-2); }
-  .safe li b { color: var(--ink); }
-
-  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 10px 0; }
-  summary { cursor: pointer; font-weight: 600; }
+  .how { margin: 0 0 12px; padding-left: 20px; color: var(--ink-2); font-size: 15px; }
+  .how li { margin-bottom: 6px; }
+  .how b { color: var(--ink); }
+  .code { display: flex; align-items: flex-start; gap: 10px; background: #070708; border: 1px solid var(--line); border-radius: 8px; padding: 12px 12px 12px 14px; }
+  .code code { flex: 1; font: 13px/1.55 var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+  .copy { flex: none; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); border-radius: 6px; padding: 4px 10px; font: 12px var(--sans); cursor: pointer; }
+  .copy:hover { color: var(--ink); }
+  .small { color: var(--ink-3); font-size: 13.5px; margin: 10px 0 0; }
+  .qrbox { display: flex; gap: 18px; align-items: flex-start; }
+  .qrbox img { width: 116px; height: 116px; background: #fff; border-radius: 8px; padding: 8px; flex: none; }
+  .note { margin-top: 18px; border-left: 2px solid var(--warn); padding: 4px 0 4px 14px; color: var(--ink-2); font-size: 14px; max-width: 46em; }
+  .safe { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+  .safe li { padding: 14px 0; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 15px; }
+  .safe b { color: var(--ink); display: block; }
+  details { border-top: 1px solid var(--line); padding: 16px 0; max-width: 760px; }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--ink-3); font-family: var(--mono); }
+  details[open] summary::after { content: "−"; }
   details p { color: var(--ink-2); margin: 10px 0 0; }
-
-  footer { border-top: 1px solid #121722; padding: 32px 0 48px; color: var(--ink-3); font-size: 14px; }
-  footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--ink-3); font-size: 13.5px; }
+  footer a { color: var(--ink-2); }
+  footer .row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
   @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; padding-top: 24px; gap: 24px; }
-    .orb-stage { order: -1; }
-    .orb { width: 180px; }
-    .grid3, .grid3.two, .newgrid { grid-template-columns: 1fr; }
-    .install { grid-template-columns: 1fr; }
+    .hero { grid-template-columns: 1fr; padding: 48px 0 40px; gap: 32px; }
+    .grid3, .grid3.two { grid-template-columns: 1fr; }
+    .grid3 .card, .grid3 .card:not(:nth-child(3n+1)), .grid3.two .card:nth-child(even) { padding: 20px 0; border-left: 0; }
+    .install, .safe { grid-template-columns: 1fr; }
     nav a:not(.keep) { display: none; }
+    section { padding: 56px 0; }
   }
-  @media (max-width: 480px) {
-    .wrap { padding: 0 16px; }
-    .qrbox { grid-template-columns: 1fr; }
-    .demo { grid-template-columns: 1fr; }
-    .who { padding-top: 0; }
-  }
+  @media (max-width: 480px) { .qrbox { flex-direction: column; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .demo { transition: none; } }
 </style>
 </head>
 <body>
@@ -185,9 +148,8 @@
 
   <div class="hero">
     <div>
-      <a class="newbar" href="#guide"><b>NEW</b> Now on macOS + Linux, with a holographic HUD and live voice →</a>
       <div class="eyebrow">Free · Windows · macOS · Linux · Android</div>
-      <h1>The AI that <span class="grad">actually uses your PC</span>.</h1>
+      <h1>The AI that actually uses your computer.</h1>
       <p class="lead">Tenketsu One doesn't just answer. It talks with you live, messages people for you, works in your Chrome, researches, makes documents, controls your whole PC and runs your daily routines. Before anything risky, it asks.</p>
       <div class="cta">
         <a class="btn primary" href="#guide" id="heroInstall">Install for free</a>
@@ -195,43 +157,32 @@
       </div>
       <p class="meta">Early release by <a href="about.html">Tenketsu Systems</a>, founded by 13-year-old K Udith in Hyderabad. Free, no account needed.</p>
     </div>
-    <div class="orb-stage"><div class="orb" role="img" aria-label="Tenketsu One orb"></div></div>
-  </div>
-
   <div class="show" aria-label="Things Tenketsu One does">
-    <div class="tabs" role="tablist" id="tabs"></div>
-    <div class="demo" id="demo" aria-live="polite">
-      <div class="who">You</div>
-      <div class="bubble" id="d-ask"></div>
-      <div class="who">Tenketsu One</div>
-      <div>
-        <div class="bubble" id="d-reply"></div>
-        <p class="steps-done" id="d-steps"></p>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="demo" id="demo" aria-live="polite">
+        <div class="who">You</div>
+        <div class="bubble" id="d-ask"></div>
+        <div class="who">Tenketsu One</div>
+        <div>
+          <div class="bubble" id="d-reply"></div>
+          <p class="steps-done" id="d-steps"></p>
+        </div>
       </div>
     </div>
   </div>
+
 </div>
 
 <section id="new">
   <div class="wrap">
-    <h2>New: an Iron Man-style HUD that talks back</h2>
-    <p class="sub">Version 2026.11.27.2. Already installed? Run the install command again to update.</p>
-    <div class="newgrid">
-      <svg class="reactor" viewBox="0 0 200 200" role="img" aria-label="Tenketsu One's arc-reactor home screen">
-        <defs><radialGradient id="cg"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#3fe0ff"/><stop offset="1" stop-color="#3fe0ff" stop-opacity="0"/></radialGradient></defs>
-        <circle class="r r1" cx="100" cy="100" r="86"/>
-        <circle class="r r2" cx="100" cy="100" r="74"/>
-        <circle class="tk" cx="100" cy="100" r="66"/>
-        <circle class="r r3" cx="100" cy="100" r="56"/>
-        <circle class="r r4" cx="100" cy="100" r="44"/>
-        <polygon class="hx" points="100,70 126,85 126,115 100,130 74,115 74,85"/>
-        <circle class="co" cx="100" cy="100" r="22" fill="url(#cg)"/>
-      </svg>
+    <h2>What's new</h2>
+    <p class="sub">Version 2026.11.28: macOS and Linux, a heads-up display and live voice. Already installed? Run the install command again to update.</p>
+    <div>
       <div class="grid3 two">
-        <div class="card holo"><div class="ic">◎</div><h3>Holographic HUD</h3><p>The whole app is now a hologram: an arc-reactor home screen, live CPU, memory and disk gauges, what it's working on right now, and a command-line chat. Five colours, including Iron Man red.</p></div>
-        <div class="card holo"><div class="ic">◖</div><h3>Talk to it live</h3><p>Real-time voice that sounds human, powered by Google Gemini Live. Interrupt it anytime, and it can do things while you talk: "open Spotify", "search this", "remind me at 6".</p></div>
-        <div class="card holo"><div class="ic">◉</div><h3>A buddy on your desktop</h3><p>A glowing orb with eyes sits on your desktop and shows what Tenketsu One is doing: thinking, working, done, or needs you. It falls asleep when you're away.</p></div>
-        <div class="card holo"><div class="ic">▣</div><h3>Full-screen overlay</h3><p>Press <b>Ctrl+Alt+H</b> or say "HUD on" for an Iron Man overlay across your whole screen. Clicks go straight through it, so you keep working.</p></div>
+        <div class="card"><h3>A heads-up home screen</h3><p>Live CPU, memory and disk, what it's working on right now, and a command-line chat. Five colour themes.</p></div>
+        <div class="card"><h3>Talk to it live</h3><p>Real-time voice that sounds human, powered by Google Gemini Live. Interrupt it anytime, and it can do things while you talk: "open Spotify", "search this", "remind me at 6".</p></div>
+        <div class="card"><h3>A buddy on your desktop</h3><p>A small orb sits on your desktop and shows what Tenketsu One is doing: thinking, working, done, or needs you. It falls asleep when you're away.</p></div>
+        <div class="card"><h3>Full-screen overlay</h3><p>Press <b>Ctrl+Alt+H</b> or say "HUD on" for an overlay across your whole screen. Clicks go straight through it, so you keep working.</p></div>
       </div>
     </div>
   </div>
@@ -242,15 +193,15 @@
     <h2>What it does</h2>
     <p class="sub">One assistant for your whole digital life: 60+ tools, your apps, your browser and your phone.</p>
     <div class="grid3">
-      <div class="card"><div class="ic">✉</div><h3>Messages people</h3><p>WhatsApp and Instagram DMs to the people you save. It types the message in their chat and sends only when you say yes.</p></div>
-      <div class="card"><div class="ic">◎</div><h3>Works in your Chrome</h3><p>Searches, compares, fills in forms and reads pages in your own logged-in tabs. It learns popular sites so it skips the clicking.</p></div>
-      <div class="card"><div class="ic">⌕</div><h3>Researches for you</h3><p>Live web search, deep research reports with sources, reading web pages and your own files and PDFs.</p></div>
-      <div class="card"><div class="ic">▤</div><h3>Makes documents</h3><p>Word documents, Excel sheets, PowerPoint decks, web pages and images, from one sentence.</p></div>
-      <div class="card"><div class="ic">⌘</div><h3>Controls your whole PC</h3><p>Apps, windows, volume, brightness, dark mode, Wi-Fi, Bluetooth, files, screenshots and installs. Risky ones ask first.</p></div>
-      <div class="card"><div class="ic">↻</div><h3>Uses any desktop app</h3><p>It reads each app's real buttons (on Windows, macOS and Linux) and clicks them. Do a task once, and next time it replays instantly.</p></div>
-      <div class="card"><div class="ic">◷</div><h3>Runs your routines</h3><p>Morning briefs, reminders, timers and scheduled jobs. Long goals run in the background and report back.</p></div>
-      <div class="card"><div class="ic">♥</div><h3>Knows you, gets better</h3><p>Remembers your projects, people and preferences on your PC, suggests next steps, and keeps a scoreboard of what it gets right.</p></div>
-      <div class="card"><div class="ic">◉</div><h3>Lives on your phone</h3><p>An Android app with a voice orb: talk to your PC from anywhere, plus alarms, timers, reminders, calls and music.</p></div>
+      <div class="card"><h3>Messages people</h3><p>WhatsApp and Instagram DMs to the people you save. It types the message in their chat and sends only when you say yes.</p></div>
+      <div class="card"><h3>Works in your Chrome</h3><p>Searches, compares, fills in forms and reads pages in your own logged-in tabs. It learns popular sites so it skips the clicking.</p></div>
+      <div class="card"><h3>Researches for you</h3><p>Live web search, deep research reports with sources, reading web pages and your own files and PDFs.</p></div>
+      <div class="card"><h3>Makes documents</h3><p>Word documents, Excel sheets, PowerPoint decks, web pages and images, from one sentence.</p></div>
+      <div class="card"><h3>Controls your whole PC</h3><p>Apps, windows, volume, brightness, dark mode, Wi-Fi, Bluetooth, files, screenshots and installs. Risky ones ask first.</p></div>
+      <div class="card"><h3>Uses any desktop app</h3><p>It reads each app's real buttons (on Windows, macOS and Linux) and clicks them. Do a task once, and next time it replays instantly.</p></div>
+      <div class="card"><h3>Runs your routines</h3><p>Morning briefs, reminders, timers and scheduled jobs. Long goals run in the background and report back.</p></div>
+      <div class="card"><h3>Knows you, gets better</h3><p>Remembers your projects, people and preferences on your PC, suggests next steps, and keeps a scoreboard of what it gets right.</p></div>
+      <div class="card"><h3>Lives on your phone</h3><p>An Android app with a voice orb: talk to your PC from anywhere, plus alarms, timers, reminders, calls and music.</p></div>
     </div>
   </div>
 </section>
@@ -429,7 +380,7 @@
       box.classList.add("fade");
       setTimeout(function () {
         ask.textContent = D[k][1]; rep.textContent = D[k][2];
-        st.innerHTML = D[k][3].map(function (s) { return "<span>✓</span> " + s; }).join(" · ");
+        st.innerHTML = D[k][3].map(function (s) { return "<span>✓</span>&nbsp;" + s; }).join(" · ");
         box.classList.remove("fade");
       }, 180);
     }
