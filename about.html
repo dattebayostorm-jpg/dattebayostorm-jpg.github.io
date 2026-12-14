@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>K Udith, Founder of Tenketsu Systems | Tenketsu Lab</title>
-<meta name="description" content="K Udith is a 13-year-old founder from Hyderabad, India. He started Tenketsu Systems and built Tenketsu One, an AI assistant for Windows, macOS, Linux and Android, and Tenketsu-Base, a language model trained from scratch.">
+<meta name="description" content="K Udith is a 13-year-old founder from Hyderabad, India. He started Tenketsu Systems and built Tenketsu One, an AI assistant for Windows, macOS, Linux and Android, Tenketsu-Base, a language model trained from scratch, Tenketsu Kernel and Tenketsu OS, and the Tenketsu Sentinel security model.">
 <link rel="canonical" href="https://dattebayostorm-jpg.github.io/about.html">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://dattebayostorm-jpg.github.io/about.html">
@@ -18,7 +18,7 @@
   "jobTitle": "Founder and CEO", "description": "13-year-old founder of Tenketsu Systems from Hyderabad, India. Builder of Tenketsu One and Tenketsu-Base.",
   "worksFor": {"@id": "https://dattebayostorm-jpg.github.io/#org"},
   "homeLocation": {"@type": "Place", "name": "Hyderabad, Telangana, India"},
-  "knowsAbout": ["Artificial intelligence", "Language models", "AI agents", "Ethical hacking", "Software development"],
+  "knowsAbout": ["Artificial intelligence", "Language models", "AI agents", "Ethical hacking", "Operating systems", "Kernel development", "Cybersecurity", "Software development"],
   "award": "Finalist, Bharat Innovation Challenge 2.0 (2026)",
   "sameAs": ["https://github.com/dattebayostorm-jpg", "https://huggingface.co/udithuzumaki",
              "https://www.instagram.com/foundertenketsu/"]},
@@ -35,7 +35,15 @@
   "url": "https://dattebayostorm-jpg.github.io/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
  {"@type": "SoftwareSourceCode", "name": "Tenketsu-Base-125M", "codeRepository": "https://huggingface.co/udithuzumaki/Tenketsu-Base-125M",
   "description": "A 125-million-parameter language model trained from scratch on English, Telugu, Hindi and code.",
-  "author": {"@id": "https://dattebayostorm-jpg.github.io/about.html#udith"}}
+  "author": {"@id": "https://dattebayostorm-jpg.github.io/about.html#udith"}},
+ {"@type": "SoftwareSourceCode", "name": "Tenketsu Kernel", "codeRepository": "https://github.com/dattebayostorm-jpg/tenketsu-kernel",
+  "description": "A 64-bit x86 operating-system kernel written from scratch.", "author": {"@id": "https://dattebayostorm-jpg.github.io/about.html#udith"}},
+ {"@type": "SoftwareSourceCode", "name": "Tenketsu OS", "codeRepository": "https://github.com/dattebayostorm-jpg/tenketsu-os",
+  "description": "A bootable operating system with its own desktop, search engine and built-in AI.", "author": {"@id": "https://dattebayostorm-jpg.github.io/about.html#udith"}},
+ {"@type": "SoftwareSourceCode", "name": "Tenketsu Sentinel 7B", "codeRepository": "https://huggingface.co/udithuzumaki/Tenketsu-Sentinel-7B",
+  "description": "A defensive security alert-triage model, fine-tuned from DeepHat-V1-7B.", "author": {"@id": "https://dattebayostorm-jpg.github.io/about.html#udith"}},
+ {"@type": "SoftwareSourceCode", "name": "Tenketsu Learn", "codeRepository": "https://github.com/dattebayostorm-jpg/tenketsu-learn",
+  "description": "A game-like offline study tracker for students.", "author": {"@id": "https://dattebayostorm-jpg.github.io/about.html#udith"}}
 ]}
 </script>
 <meta name="theme-color" content="#0a0a0b">
@@ -184,12 +192,13 @@
   <div class="hero">
     <div class="eyebrow">Founder, Tenketsu Systems</div>
     <h1>K Udith is 13, from Hyderabad, and builds AI that does real work.</h1>
-    <p class="lead">K Udith founded Tenketsu Systems, an AI lab in Hyderabad, India. He built <b>Tenketsu One</b>, an AI assistant that actually uses your computer, and <b>Tenketsu-Base</b>, a language model trained from scratch. He builds the products himself, from the code and the AI models to the installers and the website.</p>
+    <p class="lead">K Udith founded Tenketsu Systems, an AI lab in Hyderabad, India. He built <b>Tenketsu One</b>, an AI assistant that actually uses your computer, <b>Tenketsu-Base</b>, a language model trained from scratch, and <b>Tenketsu Kernel</b>, an operating-system kernel written from scratch. He builds the products himself, from the code and the AI models to the installers and the website.</p>
     <div class="facts">
       <span class="fact"><b>13</b> years old</span>
       <span class="fact">Hyderabad, <b>India</b></span>
       <span class="fact">Finalist, <b>Bharat Innovation Challenge 2.0</b></span>
       <span class="fact">Ships on <b>4 platforms</b></span>
+      <span class="fact">Own <b>OS kernel</b></span>
     </div>
   </div>
 </div>
@@ -197,7 +206,7 @@
 <section id="lab">
   <div class="wrap">
     <h2>Tenketsu Lab</h2>
-    <p class="sub">What the lab has built and shipped. Everything below is public and can be downloaded or tried today.</p>
+    <p class="sub">What the lab has built and shipped: an AI assistant, its own language models, a security model, an operating system and kernel, and a study app. Everything below is public.</p>
     <div class="grid">
       <div class="card">
         <div class="tag">Product</div>
@@ -223,6 +232,50 @@
         </ul>
         <p style="margin-top:12px"><a href="https://huggingface.co/udithuzumaki/Tenketsu-Base-125M">See the model →</a></p>
       </div>
+      <div class="card">
+        <div class="tag">Systems</div>
+        <h3>Tenketsu Kernel</h3>
+        <p>An x86 operating-system kernel written from scratch, not based on Linux or any existing kernel.</p>
+        <ul>
+          <li>64-bit, with paging and multitasking</li>
+          <li>Its own file system (TKFS2) plus FAT32 support</li>
+          <li>Its own graphical desktop and network stack</li>
+          <li>Runs simple Windows .exe programs</li>
+        </ul>
+        <p style="margin-top:12px"><a href="https://github.com/dattebayostorm-jpg/tenketsu-kernel">See the code →</a></p>
+      </div>
+      <div class="card">
+        <div class="tag">Systems</div>
+        <h3>Tenketsu OS</h3>
+        <p>A bootable operating system with its own desktop, its own search engine and built-in AI, private by default.</p>
+        <ul>
+          <li>Boots from a USB stick or a virtual machine</li>
+          <li>Own search engine, no tracking</li>
+          <li>Tenketsu One built in</li>
+        </ul>
+        <p style="margin-top:12px"><a href="https://github.com/dattebayostorm-jpg/tenketsu-os">See the project →</a></p>
+      </div>
+      <div class="card">
+        <div class="tag">Security AI</div>
+        <h3>Tenketsu Sentinel 7B</h3>
+        <p>The security brain of Tenketsu One's Defender. It reads alerts from your own computer and explains, in plain words, whether it is a real attack and what to do. Defensive only.</p>
+        <ul>
+          <li>Fine-tuned from DeepHat-V1-7B</li>
+          <li>Right on 29 of 36 alerts it had never seen</li>
+          <li>Runs locally with Ollama</li>
+        </ul>
+        <p style="margin-top:12px"><a href="https://huggingface.co/udithuzumaki/Tenketsu-Sentinel-7B">See the model →</a></p>
+      </div>
+      <div class="card">
+        <div class="tag">Education</div>
+        <h3>Tenketsu Learn</h3>
+        <p>A game-like study tracker for students, built for the Ignite AI Buildathon 2026. Works offline and keeps data in your browser, with its own small study-coach model.</p>
+        <ul>
+          <li>Free, runs in any browser</li>
+          <li>Tenketsu-Learn-125M coach model on Hugging Face</li>
+        </ul>
+        <p style="margin-top:12px"><a href="https://github.com/dattebayostorm-jpg/tenketsu-learn">See the project →</a></p>
+      </div>
     </div>
   </div>
 </section>
@@ -237,6 +290,9 @@
       <li><span class="when">November 2026</span><span class="what">Trained Tenketsu-Base from scratch</span><span class="detail">A 125M-parameter model in English, Telugu and Hindi, published on Hugging Face.</span></li>
       <li><span class="when">27 November 2026</span><span class="what">Public launch of Tenketsu One</span><span class="detail">Free for Windows and Android, with a holographic HUD and live voice.</span></li>
       <li><span class="when">28 November 2026</span><span class="what">Tenketsu One on macOS and Linux</span><span class="detail">Tested on Apple Silicon and Intel Macs, Ubuntu and Oracle Linux.</span></li>
+      <li><span class="when">December 2026</span><span class="what">Tenketsu OS and Tenketsu Kernel</span><span class="detail">A bootable OS with its own search engine, and a 64-bit kernel written from scratch with its own file system and desktop.</span></li>
+      <li><span class="when">December 2026</span><span class="what">Tenketsu Learn</span><span class="detail">A study app for the Ignite AI Buildathon 2026, with its own small coach model.</span></li>
+      <li><span class="when">December 2026</span><span class="what">Tenketsu Sentinel 7B released</span><span class="detail">The security model behind Tenketsu One's Defender, published on Hugging Face.</span></li>
       <li><span class="when">Next</span><span class="what">Cosmo Hacks, then bigger models</span><span class="detail">Building toward larger Tenketsu-Base models and the first 1,000 users.</span></li>
     </ul>
   </div>
