@@ -1,427 +1,238 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tenketsu One: the free AI that uses your PC</title>
-<meta name="description" content="Tenketsu One is a free AI assistant for Windows, macOS, Linux and Android that messages people for you, works in your Chrome, researches, makes documents, controls your PC and runs daily routines, and asks before anything risky.">
+<title>Tenketsu Systems</title>
+<meta name="claude:search" content="Company website for Tenketsu Systems and its product Tenketsu One, a free AI agent that sees the screen and operates desktop apps. Visitors read how it works, compare it with other screen agents, browse every product the company builds, and copy a one-line installer. Clean product-launch layout with a mock app window, sky-blue band and white sections.">
+<meta name="description" content="Tenketsu One is a free AI agent that sees your screen and operates real apps on Windows, macOS and Linux. Tenketsu Systems also builds its own OS, kernel, search engine and security AI. Built in Hyderabad, India.">
 <link rel="canonical" href="https://dattebayostorm-jpg.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://dattebayostorm-jpg.github.io/">
-<meta property="og:site_name" content="Tenketsu One">
-<meta property="og:title" content="Tenketsu One: the free AI that uses your PC">
-<meta property="og:description" content="Messages people, works in Chrome, researches, makes documents, controls your PC, runs routines. Asks before anything risky. Free for Windows, macOS, Linux + Android.">
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Tenketsu One",
- "description": "A free AI assistant for Windows, macOS, Linux and Android that uses your apps, your Chrome and your files, and asks before anything risky.",
- "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 10, Windows 11, macOS 12+, Linux, Android 7+",
- "url": "https://dattebayostorm-jpg.github.io/", "author": {"@type": "Organization", "name": "Tenketsu Systems", "url": "https://dattebayostorm-jpg.github.io/", "founder": {"@type": "Person", "name": "K Udith", "url": "https://dattebayostorm-jpg.github.io/about.html"}}, "downloadUrl": "https://github.com/dattebayostorm-jpg/tenketsu-one/releases/latest",
- "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
-</script>
-<meta name="theme-color" content="#0a0a0b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23ededee' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%233fd0e0'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta property="og:site_name" content="Tenketsu Systems">
+<meta property="og:title" content="Tenketsu One: the free AI that uses any app on your computer">
+<meta property="og:description" content="Live screen agent for Windows, macOS and Linux. Free. Plus our own OS, kernel, search engine and security AI.">
+<meta name="theme-color" content="#10223a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Tenketsu One","operatingSystem":"Windows, macOS, Linux, Android","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"Tenketsu Systems","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"}}}</script>
 <style>
-  :root {
-    --bg: #0a0a0b; --surface: #111113; --surface-2: #17171a; --line: #232327; --line-2: #2e2e33;
-    --ink: #ededee; --ink-2: #a1a1aa; --ink-3: #71717a; --accent: #3fd0e0; --ok: #4ade80; --warn: #e8b54a;
-    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-  a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
-  a:hover { text-decoration-color: var(--accent); }
-  b { font-weight: 600; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--alt:light-dark(#f3f7fb,#0f1f33);--ink:light-dark(#10223a,#e8eef6);--mute:light-dark(#53647a,#9fb0c4);--line:light-dark(#dde5ee,#1f3350);--sky:#4fb3e8;--or:#ff7a1a;--deep:#10223a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.08}
+h1{font-size:clamp(36px,5.2vw,58px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.015em;max-width:20ch}
+h3{font-size:20px}
+p{max-width:62ch}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-  header.top { display: flex; align-items: center; justify-content: space-between; height: 64px; border-bottom: 1px solid var(--line); gap: 16px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; letter-spacing: -.01em; }
-  .brand .dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ink); position: relative; }
-  .brand .dot::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--accent); }
-  nav { display: flex; gap: 22px; }
-  nav a { color: var(--ink-2); text-decoration: none; font-size: 14px; }
-  nav a:hover { color: var(--ink); }
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding-inline:max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:28px;height:64px}
+.brand{font-size:19px;margin-right:auto;text-decoration:none}
+nav a{text-decoration:none;font-size:15px;opacity:.85}nav a:hover{opacity:1}
+nav .cta{opacity:1;background:var(--or);color:#fff;padding:9px 16px;border-radius:8px;font-weight:600}
+@media(max-width:760px){nav .hide{display:none}}
 
-  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding: 72px 0 56px; }
-  .eyebrow { font: 500 12px/1 var(--mono); color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 20px; }
-  h1 { font-size: clamp(36px, 5.2vw, 58px); line-height: 1.04; letter-spacing: -.035em; font-weight: 600; margin: 0 0 20px; }
-  .lead { color: var(--ink-2); font-size: 18px; margin: 0 0 28px; max-width: 34em; }
-  .cta { display: flex; gap: 10px; flex-wrap: wrap; }
-  .btn { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 8px; border: 1px solid var(--line-2);
-         color: var(--ink); background: transparent; font: 500 15px var(--sans); text-decoration: none; cursor: pointer; }
-  .btn:hover { border-color: var(--ink-3); }
-  .btn.primary { background: var(--ink); color: #0a0a0b; border-color: var(--ink); }
-  .btn.primary:hover { background: #fff; }
-  .meta { color: var(--ink-3); font-size: 14px; margin-top: 22px; }
+.hero{background:var(--deep);color:#fff;padding-bottom:0}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:end}
+.hero .copy{padding-bottom:clamp(48px,7vw,96px)}
+.hero p{color:#c4d3e4;font-size:18px;margin:22px 0 32px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:9px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.o{background:var(--or);color:#fff}.btn.l{border:1px solid #3b5576;color:#fff}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.small{font-size:13px;color:#8ea6c2;margin-top:18px}
 
-  /* the product demo: a quiet app window */
-  .show { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-  .show::before { content: "tenketsu one"; display: block; padding: 10px 14px; font: 12px var(--mono); color: var(--ink-3); border-bottom: 1px solid var(--line); }
-  .tabs { display: flex; gap: 2px; padding: 8px 10px 0; overflow-x: auto; scrollbar-width: none; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab { background: none; border: 0; color: var(--ink-3); font: 13px var(--sans); padding: 6px 10px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
-  .tab[aria-selected="true"] { color: var(--ink); background: var(--surface-2); }
-  .demo { padding: 18px 18px 22px; min-height: 232px; transition: opacity .18s; }
-  .demo.fade { opacity: 0; }
-  .who { font: 12px var(--mono); color: var(--ink-3); margin: 10px 0 6px; }
-  .who:first-child { margin-top: 0; }
-  .bubble { font-size: 15px; line-height: 1.5; }
-  #d-ask { color: var(--ink); }
-  #d-ask::before { content: "› "; color: var(--accent); font-family: var(--mono); }
-  #d-reply { color: var(--ink-2); }
-  .steps-done { margin: 12px 0 0; font: 12px/1.9 var(--mono); color: var(--ink-3); }
-  .steps-done span { color: var(--ok); }
+.win{background:#f8fafc;color:#10223a;border-radius:14px 14px 0 0;box-shadow:0 -10px 60px rgba(0,0,0,.35);overflow:hidden;font-size:14px}
+.bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#e9eef4;border-bottom:1px solid #d6dfe9}
+.bar i{width:11px;height:11px;border-radius:50%;background:#c9d3de}
+.bar span{margin-left:10px;font-weight:600;font-size:13px;color:#53647a}
+.wbody{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.scr{padding:18px;border-right:1px solid #dde5ee;background:#fff}
+.app{border:1px solid #dde5ee;border-radius:8px;overflow:hidden}
+.app .t{background:#2b2f36;color:#d8dee6;font-size:12px;padding:6px 10px}
+.app .v{height:170px;background:linear-gradient(#3a3f47,#2a2e34);position:relative}
+.cube{position:absolute;left:38%;top:30%;width:70px;height:70px;background:#e8a04c;transform:rotate(12deg);border-radius:4px;box-shadow:12px 12px 0 rgba(0,0,0,.25)}
+.hit{position:absolute;border:2px solid var(--or);border-radius:5px}
+.hit b{position:absolute;top:3px;left:calc(100% + 8px);background:var(--or);color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;white-space:nowrap;font-weight:600}
+.tools{display:flex;gap:6px;padding:8px;background:#30343b}
+.tools u{display:block;width:26px;height:22px;border-radius:4px;background:#454a53;text-decoration:none}
+.log{padding:16px;display:grid;gap:10px;align-content:start}
+.msg{background:var(--sky);color:#06253d;padding:10px 12px;border-radius:10px 10px 2px 10px;font-weight:500}
+.st{display:flex;gap:9px;align-items:baseline;font-size:13px;color:#33475f}
+.st::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#2fa36b;transform:translateY(-1px)}
+.st.now::before{background:var(--or)}
+.st em{font-style:normal;color:#8193a8;margin-left:auto;font-size:12px}
 
-  section { padding: 80px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: clamp(26px, 3.2vw, 34px); letter-spacing: -.025em; font-weight: 600; margin: 0 0 10px; line-height: 1.15; }
-  .sub { color: var(--ink-2); margin: 0 0 36px; max-width: 40em; }
-  h3 { font-size: 16px; font-weight: 600; margin: 0 0 6px; letter-spacing: -.01em; }
+.lead{margin-top:18px;color:var(--mute);font-size:17px}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:52px}
+.ways .n{font-family:Outfit;font-size:44px;font-weight:600;color:var(--sky);line-height:1}
+.ways .u{color:var(--mute);font-size:14px}
+.ways h3{margin:18px 0 8px}.ways p{color:var(--mute);font-size:15.5px}
 
-  /* feature list: numbered rows, not glowing cards */
-  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); counter-reset: f; }
-  .grid3 .card { padding: 22px 22px 24px 0; border-bottom: 1px solid var(--line); counter-increment: f; }
-  .grid3 .card:not(:nth-child(3n+1)) { padding-left: 22px; border-left: 1px solid var(--line); }
-  .grid3 .card::before { content: counter(f, decimal-leading-zero); display: block; font: 12px var(--mono); color: var(--ink-3); margin-bottom: 14px; }
-  .grid3 .card p { color: var(--ink-2); font-size: 15px; margin: 0; }
-  .grid3.two { grid-template-columns: repeat(2, 1fr); }
-  .grid3.two .card:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
-  .grid3.two .card:nth-child(even) { padding-left: 22px; border-left: 1px solid var(--line); }
+.alt{background:var(--alt)}
+.cmp{margin-top:44px;display:grid;gap:2px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);background:var(--bg);font-size:15px}
+.row>*{padding:15px 20px}
+.row.h{font-weight:600;font-size:14px;color:var(--mute)}
+.row .us{font-weight:600}.row .us::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--or);margin-right:9px;transform:translateY(-1px)}
+.row .th{color:var(--mute)}
+.fine{font-size:13.5px;color:var(--mute);margin-top:16px}
+@media(max-width:600px){.row{grid-template-columns:1fr 1fr}.row>:first-child{grid-column:1/-1;padding-bottom:0;font-weight:600}.row.h>:first-child{display:none}}
 
-  .install { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .install .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; min-width: 0; }
-  .ostabs { display: inline-flex; gap: 2px; margin: 6px 0 14px; padding: 3px; border: 1px solid var(--line); border-radius: 8px; }
-  .ostabs button { border: 0; background: none; color: var(--ink-3); padding: 5px 12px; border-radius: 6px; font: 13px var(--sans); cursor: pointer; }
-  .ostabs button[aria-selected="true"] { background: var(--surface-2); color: var(--ink); }
-  .ospane[hidden] { display: none; }
-  .how { margin: 0 0 12px; padding-left: 20px; color: var(--ink-2); font-size: 15px; }
-  .how li { margin-bottom: 6px; }
-  .how b { color: var(--ink); }
-  .code { display: flex; align-items: flex-start; gap: 10px; background: #070708; border: 1px solid var(--line); border-radius: 8px; padding: 12px 12px 12px 14px; }
-  .code code { flex: 1; font: 13px/1.55 var(--mono); color: var(--ink); overflow-wrap: anywhere; }
-  .copy { flex: none; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); border-radius: 6px; padding: 4px 10px; font: 12px var(--sans); cursor: pointer; }
-  .copy:hover { color: var(--ink); }
-  .small { color: var(--ink-3); font-size: 13.5px; margin: 10px 0 0; }
-  .qrbox { display: flex; gap: 18px; align-items: flex-start; }
-  .qrbox img { width: 116px; height: 116px; background: #fff; border-radius: 8px; padding: 8px; flex: none; }
-  .note { margin-top: 18px; border-left: 2px solid var(--warn); padding: 4px 0 4px 14px; color: var(--ink-2); font-size: 14px; max-width: 46em; }
-  .safe { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
-  .safe li { padding: 14px 0; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 15px; }
-  .safe b { color: var(--ink); display: block; }
-  details { border-top: 1px solid var(--line); padding: 16px 0; max-width: 760px; }
-  details:last-of-type { border-bottom: 1px solid var(--line); }
-  summary { cursor: pointer; font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--ink-3); font-family: var(--mono); }
-  details[open] summary::after { content: "−"; }
-  details p { color: var(--ink-2); margin: 10px 0 0; }
-  footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--ink-3); font-size: 13.5px; }
-  footer a { color: var(--ink-2); }
-  footer .row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.prods{margin-top:44px;border-top:1px solid var(--line)}
+.p{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) auto;gap:28px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.p h3{font-size:21px}.p p{color:var(--mute);font-size:15.5px}
+.tag{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap;background:light-dark(#e3f2fb,#12324d);color:light-dark(#145a83,#8fd0f3)}
+.tag.pv{background:light-dark(#fff0e4,#3a2414);color:light-dark(#a24a08,#ffb57d)}
+@media(max-width:700px){.p{grid-template-columns:1fr;gap:6px}.p .tag{justify-self:start}}
 
-  @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; padding: 48px 0 40px; gap: 32px; }
-    .grid3, .grid3.two { grid-template-columns: 1fr; }
-    .grid3 .card, .grid3 .card:not(:nth-child(3n+1)), .grid3.two .card:nth-child(even) { padding: 20px 0; border-left: 0; }
-    .install, .safe { grid-template-columns: 1fr; }
-    nav a:not(.keep) { display: none; }
-    section { padding: 56px 0; }
-  }
-  @media (max-width: 480px) { .qrbox { flex-direction: column; } }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .demo { transition: none; } }
+.fd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:64px;margin-top:44px}
+.fd .q{font-family:Outfit;font-size:clamp(22px,2.4vw,28px);line-height:1.3;font-weight:500}
+.fd .who{margin-top:18px;color:var(--mute)}
+.tl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.tl b{color:var(--mute);font-weight:500}
+
+.inst{background:var(--deep);color:#fff}
+.inst p{color:#c4d3e4;margin-top:14px}
+.code{display:flex;gap:12px;align-items:center;margin:30px 0;background:#071322;border:1px solid #23395a;border-radius:10px;padding:8px 8px 8px 18px;max-width:900px}
+.code code{flex:1;overflow-x:auto;white-space:nowrap;font:14px ui-monospace,Consolas,monospace;color:#bfe3f8;padding:8px 0}
+.code button{min-height:44px;padding:0 18px;border:0;border-radius:7px;background:var(--sky);color:#06253d;font:600 14px Inter,sans-serif;cursor:pointer}
+.oses{display:flex;flex-wrap:wrap;gap:10px 28px;color:#c4d3e4;font-size:15px}
+.oses a{color:#fff}
+
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 24px}footer .in span{margin-right:auto}
+
+@media(max-width:900px){.hero .in{grid-template-columns:1fr;gap:0}.ways{grid-template-columns:1fr;gap:32px}.fd{grid-template-columns:1fr;gap:32px}}
+@media(max-width:520px){.wbody{grid-template-columns:1fr}.scr{border-right:0;border-bottom:1px solid #dde5ee}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="#"><span class="dot" aria-hidden="true"></span>Tenketsu One</a>
-    <nav>
-      <a href="about.html">Founder &amp; Lab</a>
-      <a href="#what">What it does</a>
-      <a href="#guide">Install guide</a>
-      <a href="#android">Android</a>
-      <a class="keep" href="https://github.com/dattebayostorm-jpg/tenketsu-one">GitHub</a>
-    </nav>
-  </header>
 
-  <div class="hero">
-    <div>
-      <div class="eyebrow">Free · Windows · macOS · Linux · Android</div>
-      <h1>The AI that actually uses your computer.</h1>
-      <p class="lead">Tenketsu One doesn't just answer. It talks with you live, messages people for you, works in your Chrome, researches, makes documents, controls your whole PC and runs your daily routines. Before anything risky, it asks.</p>
-      <div class="cta">
-        <a class="btn primary" href="#guide" id="heroInstall">Install for free</a>
-        <a class="btn" href="#android">Get the Android app</a>
-      </div>
-      <p class="meta">Early release by <a href="about.html">Tenketsu Systems</a>, founded by 13-year-old K Udith in Hyderabad. Free, no account needed.</p>
+<nav><div class="in">
+  <a class="brand" href="#">Tenketsu Systems</a>
+  <a class="hide" href="#how">How it works</a>
+  <a class="hide" href="#products">Products</a>
+  <a class="hide" href="about.html">Founder</a>
+  <a class="cta" href="#install">Download</a>
+</div></nav>
+
+<header class="band hero"><div class="in">
+  <div class="copy">
+    <h1>An AI that sees your screen and works your apps.</h1>
+    <p>Tenketsu One listens, watches the screen and presses the real buttons, in Blender, your browser, settings or a chess board. It's free and runs on the computer you already have.</p>
+    <div class="btns">
+      <a class="btn o" href="#install">Get Tenketsu One</a>
+      <a class="btn l" href="#how">See how it works</a>
     </div>
-  <div class="show" aria-label="Things Tenketsu One does">
-      <div class="tabs" role="tablist" id="tabs"></div>
-      <div class="demo" id="demo" aria-live="polite">
-        <div class="who">You</div>
-        <div class="bubble" id="d-ask"></div>
-        <div class="who">Tenketsu One</div>
-        <div>
-          <div class="bubble" id="d-reply"></div>
-          <p class="steps-done" id="d-steps"></p>
-        </div>
-      </div>
-    </div>
+    <div class="small">Windows · macOS · Linux · Android companion</div>
   </div>
-
-</div>
-
-<section id="new">
-  <div class="wrap">
-    <h2>What's new</h2>
-    <p class="sub">Version 2026.11.30: the Chrome extension now sets itself up, and Settings scrolls on small screens. Version 2026.11.28 added macOS, Linux, a heads-up display and live voice. Already installed? Run the install command again to update.</p>
-    <div>
-      <div class="grid3 two">
-        <div class="card"><h3>NEW: Chrome extension pairs by itself</h3><p>No more copying codes. Open Settings → Chrome extension → <b>Set up in Chrome</b>: it opens the extensions page and the folder, and copies the path for you. Load it once and it connects on its own.</p></div>
-        <div class="card"><h3>NEW: Fixes</h3><p>Settings now scrolls properly on smaller laptop screens, so you can always reach Brains and add your free NVIDIA or Gemini key.</p></div>
-        <div class="card"><h3>A heads-up home screen</h3><p>Live CPU, memory and disk, what it's working on right now, and a command-line chat. Five colour themes.</p></div>
-        <div class="card"><h3>Talk to it live</h3><p>Real-time voice that sounds human, powered by Google Gemini Live. Interrupt it anytime, and it can do things while you talk: "open Spotify", "search this", "remind me at 6".</p></div>
-        <div class="card"><h3>A buddy on your desktop</h3><p>A small orb sits on your desktop and shows what Tenketsu One is doing: thinking, working, done, or needs you. It falls asleep when you're away.</p></div>
-        <div class="card"><h3>Full-screen overlay</h3><p>Press <b>Ctrl+Alt+H</b> or say "HUD on" for an overlay across your whole screen. Clicks go straight through it, so you keep working.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="what">
-  <div class="wrap">
-    <h2>What it does</h2>
-    <p class="sub">One assistant for your whole digital life: 60+ tools, your apps, your browser and your phone.</p>
-    <div class="grid3">
-      <div class="card"><h3>Messages people</h3><p>WhatsApp and Instagram DMs to the people you save. It types the message in their chat and sends only when you say yes.</p></div>
-      <div class="card"><h3>Works in your Chrome</h3><p>Searches, compares, fills in forms and reads pages in your own logged-in tabs. It learns popular sites so it skips the clicking.</p></div>
-      <div class="card"><h3>Researches for you</h3><p>Live web search, deep research reports with sources, reading web pages and your own files and PDFs.</p></div>
-      <div class="card"><h3>Makes documents</h3><p>Word documents, Excel sheets, PowerPoint decks, web pages and images, from one sentence.</p></div>
-      <div class="card"><h3>Controls your whole PC</h3><p>Apps, windows, volume, brightness, dark mode, Wi-Fi, Bluetooth, files, screenshots and installs. Risky ones ask first.</p></div>
-      <div class="card"><h3>Uses any desktop app</h3><p>It reads each app's real buttons (on Windows, macOS and Linux) and clicks them. Do a task once, and next time it replays instantly.</p></div>
-      <div class="card"><h3>Runs your routines</h3><p>Morning briefs, reminders, timers and scheduled jobs. Long goals run in the background and report back.</p></div>
-      <div class="card"><h3>Knows you, gets better</h3><p>Remembers your projects, people and preferences on your PC, suggests next steps, and keeps a scoreboard of what it gets right.</p></div>
-      <div class="card"><h3>Lives on your phone</h3><p>An Android app with a voice orb: talk to your PC from anywhere, plus alarms, timers, reminders, calls and music.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="guide">
-  <div class="wrap">
-    <h2>Install guide</h2>
-    <p class="sub">About 3 minutes. No admin rights, no account. Windows, macOS and Linux.</p>
-    <div class="install">
-      <div class="card">
-        <h3>1. Install it</h3>
-        <div class="ostabs" role="tablist" aria-label="Your computer">
-          <button type="button" role="tab" data-os="win" aria-selected="true">Windows</button>
-          <button type="button" role="tab" data-os="mac" aria-selected="false">macOS</button>
-          <button type="button" role="tab" data-os="linux" aria-selected="false">Linux</button>
-        </div>
-        <div class="ospane" data-os="win">
-          <ol class="how">
-            <li>Press <b>Start</b>, type <b>PowerShell</b>, and open it.</li>
-            <li>Paste this line and press <b>Enter</b>:</li>
-          </ol>
-          <div class="code"><code>irm https://github.com/dattebayostorm-jpg/tenketsu-one/releases/latest/download/install.ps1 | iex</code><button type="button" class="copy">Copy</button></div>
-          <p class="small">It installs Python if you don't have it, downloads about 360 MB, checks the file's SHA-256, then adds a <b>Tenketsu One</b> icon to your Desktop. Windows 10 or 11. <a href="https://github.com/dattebayostorm-jpg/tenketsu-one/releases/latest/download/install.ps1">Read the script</a>.</p>
-        </div>
-        <div class="ospane" data-os="mac" hidden>
-          <ol class="how">
-            <li>Press <b>⌘ Space</b>, type <b>Terminal</b>, and open it.</li>
-            <li>Paste this line and press <b>Return</b>:</li>
-          </ol>
-          <div class="code"><code>curl -fsSL https://github.com/dattebayostorm-jpg/tenketsu-one/releases/latest/download/install-mac.sh | bash</code><button type="button" class="copy">Copy</button></div>
-          <p class="small">macOS 12 or newer, Apple Silicon or Intel. It needs Python 3.10+ (it opens python.org for you if it's missing), checks the download's SHA-256 and adds <b>Tenketsu One</b> to your Applications. The first time, allow <b>Accessibility</b> and <b>Screen Recording</b> in System Settings → Privacy &amp; Security, so it can click and see for you. <a href="https://github.com/dattebayostorm-jpg/tenketsu-one/releases/latest/download/install-mac.sh">Read the script</a>.</p>
-        </div>
-        <div class="ospane" data-os="linux" hidden>
-          <ol class="how">
-            <li>Open a <b>Terminal</b>.</li>
-            <li>Paste this line and press <b>Enter</b>:</li>
-          </ol>
-          <div class="code"><code>curl -fsSL https://github.com/dattebayostorm-jpg/tenketsu-one/releases/latest/download/install.sh | bash</code><button type="button" class="copy">Copy</button></div>
-          <p class="small">Ubuntu, Debian, Mint, Fedora, Arch or openSUSE. It installs the desktop tools it needs (you type your password in your own terminal), adds <b>Tenketsu One</b> to your app menu and a <b>tenketsu</b> command. Works best on an X11 session. <a href="https://github.com/dattebayostorm-jpg/tenketsu-one/releases/latest/download/install.sh">Read the script</a>.</p>
-        </div>
-      </div>
-      <div class="card">
-        <h3>2. Unlock everything (2 free keys)</h3>
-        <ol class="how">
-          <li>Without keys it can only chat. Get a free <b>NVIDIA</b> key (its main brain) at <a href="https://build.nvidia.com">build.nvidia.com</a> → <b>Get API Key</b>.</li>
-          <li>Get a free <b>Google Gemini</b> key (its eyes and its live voice) at <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a>.</li>
-          <li>Open <b>localhost:18765/v2/</b> → <b>Settings</b> → <b>Brains</b> → <b>Add key</b> for each. Keys stay on your computer. Tenketsu One also reminds you in its first reply.</li>
-        </ol>
-      </div>
-      <div class="card">
-        <h3>3. Add the Chrome extension (optional)</h3>
-        <ol class="how">
-          <li>Easiest: in Tenketsu One open <b>/v2/ → Settings → Chrome extension → Set up in Chrome</b>. Or by hand: open <b>chrome://extensions</b> and turn on <b>Developer mode</b>.</li>
-          <li>Click <b>Load unpacked</b> and choose the <b>browser_ext</b> folder inside Tenketsu One's <b>app</b> folder (on Windows: <b>%LOCALAPPDATA%\Tenketsu\JARVIS\app\browser_ext</b>).</li>
-          <li>It pairs with Tenketsu One by itself, no code needed (version 2026.11.30 or newer).</li>
-        </ol>
-      </div>
-      <div class="card">
-        <h3>4. Try these first</h3>
-        <ol class="how">
-          <li><b>open calculator and work out 25 times 4</b></li>
-          <li><b>search lofi music on youtube</b> (needs the extension)</li>
-          <li><b>what do you know about me</b></li>
-          <li><b>how are you improving</b></li>
-        </ol>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="android">
-  <div class="wrap">
-    <h2>Android app</h2>
-    <p class="sub">Talk to Tenketsu One by voice from your phone. It also sets alarms, timers and reminders, drafts messages for you to send, and plays music.</p>
-    <div class="install">
-      <div class="card">
-        <h3>Download</h3>
-        <div class="qrbox">
-          <img src="qr-android.svg" alt="QR code that downloads the Tenketsu One Android app">
-          <div>
-            <p class="small" style="margin-top:0">On a computer? Scan this with your phone's camera.</p>
-            <a class="btn primary" href="https://github.com/dattebayostorm-jpg/tenketsu-one/releases/latest/download/TenketsuOne-Android-2.2.apk">Download APK (28 MB)</a>
-            <p class="small">Android 7.0 or newer.</p>
+  <div class="win" aria-label="Tenketsu One operating Blender">
+    <div class="bar"><i></i><i></i><i></i><span>Tenketsu One — Live Screen</span></div>
+    <div class="wbody">
+      <div class="scr">
+        <div class="app">
+          <div class="t">Blender — untitled.blend</div>
+          <div class="tools"><u></u><u></u><u></u><u></u><u></u></div>
+          <div class="v">
+            <div class="cube"></div>
+            <div class="hit" style="left:8px;top:-34px;width:30px;height:26px"><b>Add ▸ Mesh</b></div>
+            <div class="hit" style="left:35%;top:27%;width:90px;height:90px"></div>
           </div>
         </div>
       </div>
-      <div class="card">
-        <h3>Connect it to your PC</h3>
-        <ol class="how">
-          <li>Open the APK and allow installing from your browser when Android asks.</li>
-          <li>On your PC, tell Tenketsu One: <b>phone remote on</b>. It shows an address and an 8-character code.</li>
-          <li>Type both into the app. The phone remembers your PC from then on.</li>
-        </ol>
-        <p class="small">The wake word is “Hey JARVIS”. It's off until you turn it on, and it listens only on your phone.</p>
+      <div class="log">
+        <div class="msg">Add a cube, make it orange and rotate it a bit.</div>
+        <div class="st">Found 65 controls in Blender <em>0.3 s</em></div>
+        <div class="st">Add ▸ Mesh ▸ Cube <em>done</em></div>
+        <div class="st">Material colour → orange <em>done</em></div>
+        <div class="st now">Rotate Z by 12° <em>running</em></div>
       </div>
     </div>
-    <div class="note">This is a test build that isn't on the Play Store yet, so Android or Play Protect may warn you about an unknown app. That's expected for apps installed from a file.</div>
   </div>
-</section>
+</div></header>
 
-<section id="safety">
-  <div class="wrap">
-    <h2>Safe by design</h2>
-    <ul class="safe">
-      <li><b>Risky actions always ask you first:</b> sending, posting, deleting, buying, signing in.</li>
-      <li><b>It never types your passwords</b> or payment details.</li>
-      <li><b>Stop anytime:</b> press Esc, or the Stop button on screen.</li>
-      <li><b>Background tasks can't touch your screen</b> unless you allow it for that task.</li>
-      <li><b>Your data stays on your PC.</b> Only what you ask goes to the AI provider whose key you added.</li>
-    </ul>
-    <div class="note">Honest limits: it's an early release. It can misclick, misread a page, or get long multi-step tasks wrong. Check anything important, and please report what breaks.</div>
+<section class="band" id="how"><div class="in">
+  <h2>Three ways to act, picked per app.</h2>
+  <p class="lead">Most screen agents screenshot, wait for a large model, click and repeat. Tenketsu One uses the fastest route each app allows.</p>
+  <div class="ways">
+    <div><div class="n">0.04 s</div><div class="u">6 button presses in Calculator</div><h3>Ghost Hands</h3><p>Presses controls by name through the operating system's accessibility layer. No screenshots, and your mouse stays yours.</p></div>
+    <div><div class="n">83 s</div><div class="u">to learn 65 Blender controls, once</div><h3>Action Map</h3><p>For apps that draw their own interface, on-device text recognition maps every button once. After that, plans run live: a four-step Blender task took 9.3 seconds.</p></div>
+    <div><div class="n">Live</div><div class="u">voice and screen, together</div><h3>Live Screen</h3><p>Talk normally while it watches. It handles mouse, keyboard and multi-step sequences, and plays chess with a real engine behind it.</p></div>
   </div>
-</section>
+</div></section>
 
-<section id="faq">
-  <div class="wrap">
-    <h2>Questions</h2>
-    <details><summary>Is it really free?</summary><p>Yes. Chat works with no key at all. The free NVIDIA and Google Gemini keys unlock the tools, and their free tiers are enough for normal use.</p></details>
-    <details><summary>Is the install command safe?</summary><p>The script is public on GitHub, so you can read it before running it. It downloads the release from GitHub and refuses to install if the file's SHA-256 doesn't match.</p></details>
-    <details><summary>Does it work on Mac or Linux?</summary><p>Yes, since 28 November 2026. macOS 12+ (Apple Silicon and Intel) and the main Linux distros. Pick your system in the install guide. Mac and Linux are newer than Windows, so tell us on GitHub if something doesn't work.</p></details>
-    <details><summary>How do I uninstall it?</summary><p>Delete the <b>%LOCALAPPDATA%\Tenketsu</b> folder and the Tenketsu One shortcuts. Uninstall the Android app like any other app.</p></details>
-    <details><summary>Something broke. Where do I tell you?</summary><p>Open an issue on <a href="https://github.com/dattebayostorm-jpg/tenketsu-one/issues">GitHub</a> with what you typed and what happened. Every report gets read.</p></details>
+<section class="band alt"><div class="in">
+  <h2>Built for the computer people actually own.</h2>
+  <p class="lead">Live screen agents from large labs are arriving on single platforms and paid plans. Tenketsu One is free on every major desktop.</p>
+  <div class="cmp" role="table">
+    <div class="row h" role="row"><span></span><span>Tenketsu One</span><span>Typical large-lab agent</span></div>
+    <div class="row" role="row"><span>Price</span><span class="us">Free</span><span class="th">Paid plans</span></div>
+    <div class="row" role="row"><span>Platforms</span><span class="us">Windows, macOS, Linux</span><span class="th">Often one at launch</span></div>
+    <div class="row" role="row"><span>Acts without screenshots</span><span class="us">Yes</span><span class="th">Mostly vision</span></div>
+    <div class="row" role="row"><span>Phone companion</span><span class="us">Android app</span><span class="th">Varies</span></div>
+    <div class="row" role="row"><span>Built-in security guard</span><span class="us">Tenketsu Defender</span><span class="th">Not included</span></div>
   </div>
-</section>
+  <p class="fine">Large labs have bigger models and teams. Our edge is price, platform reach, and faster ways to act.</p>
+</div></section>
 
-<footer>
-  <div class="wrap row">
-    <span>© 2026 Tenketsu Systems, Hyderabad, India · <a href="about.html">Founder &amp; Lab</a> · Free to use, all rights reserved.</span>
-    <span><a href="https://github.com/dattebayostorm-jpg/tenketsu-one">GitHub</a> · <a href="https://github.com/dattebayostorm-jpg/tenketsu-one/issues">Report a problem</a> · <a href="poster.html">Printable poster</a></span>
+<section class="band" id="products"><div class="in">
+  <h2>Everything we build.</h2>
+  <p class="lead">From the assistant on your desktop down to an operating system kernel written from scratch.</p>
+  <div class="prods" id="plist"></div>
+</div></section>
+
+<section class="band alt"><div class="in">
+  <h2>Founded in Hyderabad.</h2>
+  <div class="fd">
+    <div>
+      <p class="q">“Tenketsu should build every corner of the software people use, made in India and good enough for anyone.”</p>
+      <p class="who">K Udith, founder · <a href="about.html">Read more</a></p>
+    </div>
+    <div class="tl" id="tl"></div>
   </div>
-</footer>
+</div></section>
+
+<section class="band inst" id="install"><div class="in">
+  <h2>Install in one line.</h2>
+  <p>Open PowerShell on Windows and paste this. It downloads the latest release, checks it and sets everything up.</p>
+  <div class="code"><code id="cmd">irm https://github.com/dattebayostorm-jpg/tenketsu-one/releases/latest/download/install.ps1 | iex</code><button id="copy" type="button">Copy</button></div>
+  <div class="oses">
+    <a href="https://github.com/dattebayostorm-jpg/tenketsu-one#readme">macOS and Linux instructions</a>
+    <a href="https://github.com/dattebayostorm-jpg/tenketsu-one/releases/latest">Android app</a>
+    <a href="https://github.com/dattebayostorm-jpg/tenketsu-one/releases">All releases</a>
+  </div>
+</div></section>
+
+<footer><div class="in"><span>© 2026 Tenketsu Systems, Hyderabad</span><a href="about.html">About</a><a href="https://github.com/dattebayostorm-jpg">GitHub</a><a href="https://github.com/dattebayostorm-jpg/tenketsu-one/issues">Feedback</a></div></footer>
 
 <script>
-  // showcase: real things Tenketsu One does, one per tab; rotates until someone picks a tab
-  (function () {
-    var D = [
-      ["Live voice", "(speaking) hey, what's on today and play some lo-fi",
-       "You've got maths revision at 5. Lo-fi is playing on Spotify.",
-       ["heard you live (Gemini Live)", "checked your tasks", "opened Spotify and played lo-fi"]],
-      ["Messages", "message my sister on Instagram: I'll be home by 8",
-       "It's typed in her chat. Should I send it?",
-       ["opened her Instagram chat", "typed the message", "waiting for your OK before sending"]],
-      ["Browser", "find the cheapest 1 TB SSD on Amazon with 4+ stars",
-       "Here are the 3 cheapest with 4+ stars, open in your Chrome.",
-       ["opened Amazon in your Chrome", "searched and sorted by price", "read the ratings on the page"]],
-      ["Research", "deep research: best free AI APIs for students",
-       "Report ready: 6 options compared on free limits, speed and models, with sources.",
-       ["searched the web", "read the sources", "wrote the report with links"]],
-      ["Documents", "make a 6-slide PowerPoint on climate change for class",
-       "Saved Climate-Change.pptx with 6 slides.",
-       ["wrote the outline", "built the slides", "saved the file"]],
-      ["PC control", "set volume to 30%, turn on dark mode and open VS Code",
-       "Done: volume 30%, dark mode on, VS Code is open.",
-       ["changed the volume", "switched Windows to dark mode", "launched VS Code"]],
-      ["Routines", "every morning at 7, brief me on the news and my tasks",
-       "Scheduled. Your brief arrives at 7:00 AM every day.",
-       ["created a daily job", "news + your task list", "runs even when you're not chatting"]],
-      ["Apps", "open calculator and work out 9 times 8",
-       "9 times 8 is 72.",
-       ["opened Calculator", "pressed 9 × 8 =", "read 72 off the screen"]],
-      ["Phone", "(on Android) set a 10-minute timer and remind me to drink water",
-       "Timer set for 10 minutes, and I'll remind you to drink water.",
-       ["started the phone's timer", "added the reminder", "spoken out loud"]]
-    ];
-    var tabs = document.getElementById("tabs"), box = document.getElementById("demo"), i = 0, timer = null;
-    var ask = document.getElementById("d-ask"), rep = document.getElementById("d-reply"), st = document.getElementById("d-steps");
-    D.forEach(function (d, k) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "tab"; b.setAttribute("role", "tab"); b.textContent = d[0];
-      b.addEventListener("click", function () { stop(); show(k); });
-      tabs.appendChild(b);
-    });
-    function show(k) {
-      i = k;
-      [].forEach.call(tabs.children, function (t, n) { t.setAttribute("aria-selected", n === k ? "true" : "false"); });
-      box.classList.add("fade");
-      setTimeout(function () {
-        ask.textContent = D[k][1]; rep.textContent = D[k][2];
-        st.innerHTML = D[k][3].map(function (s) { return "<span>✓</span>&nbsp;" + s; }).join(" · ");
-        box.classList.remove("fade");
-      }, 180);
-    }
-    function stop() { if (timer) { clearInterval(timer); timer = null; } }
-    show(0);
-    if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      timer = setInterval(function () { show((i + 1) % D.length); }, 4500);
-    }
-  })();
-
-  (function () {
-    var tabs = document.querySelectorAll(".ostabs button"), panes = document.querySelectorAll(".ospane");
-    function pick(os) {
-      tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.os === os ? "true" : "false"); });
-      panes.forEach(function (p) { p.hidden = p.dataset.os !== os; });
-    }
-    tabs.forEach(function (t) { t.addEventListener("click", function () { pick(t.dataset.os); }); });
-    var ua = navigator.userAgent || "";
-    var os = /Macintosh|Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua) ? "mac" : (/Linux/.test(ua) && !/Android/.test(ua) ? "linux" : "win");
-    pick(os);
-    var hero = document.getElementById("heroInstall");
-    if (hero) hero.textContent = "Install on " + ({ win: "Windows", mac: "Mac", linux: "Linux" })[os];
-
-    document.querySelectorAll(".code .copy").forEach(function (btn) {
-      var cmd = btn.parentNode.querySelector("code");
-      btn.addEventListener("click", function () {
-        var text = cmd.textContent.trim();
-        var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1600); };
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(done, fallback);
-        } else { fallback(); }
-        function fallback() {
-          var r = document.createRange(); r.selectNodeContents(cmd);
-          var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-          try { document.execCommand("copy"); done(); } catch (e) { btn.textContent = "Press Ctrl+C"; }
-        }
-      });
-    });
-  })();
+{
+const P=[
+ ["Tenketsu One","Our assistant: voice conversation, live screen control, research, documents, browser automation, routines, and a desktop HUD.","Available",""],
+ ["Tenketsu Crew","More than 100 role-based AI employees inside Tenketsu One, for research, writing, coding and operations, working together on a founder's business tasks.","Available",""],
+ ["Tenketsu One Android","Voice assistant over any app, phone actions, and remote control of your computer.","Available",""],
+ ["Tenketsu Defender","Always-on protection with its own fine-tuned security model. Watches connections, logins and downloads, explains alerts plainly, and helps you report to cybercrime.gov.in.","Available",""],
+ ["Tenketsu Learn","StudySprint: study plans, progress tracking and an on-device tutor for students.","Available","https://dattebayostorm-jpg.github.io/tenketsu-learn/"],
+ ["Tenketsu OS","A bootable desktop OS on Debian with our own shell, apps, store and settings.","Preview","https://github.com/dattebayostorm-jpg/tenketsu-os"],
+ ["Tenketsu Kernel","Written from scratch in C: 64-bit, paging, multitasking, a graphical desktop, our own network stack and TLS.","Preview","https://github.com/dattebayostorm-jpg/tenketsu-kernel"],
+ ["Tenketsu Search","Our own crawler, index and ranking, shipped inside Tenketsu OS.","Preview",""],
+ ["Tenketsu-Base","A language model with our own architecture, tokenizer and weights, trained from scratch.","Research",""],
+ ["Tenketsu Gateway","A private API for our models, encrypted from your device to our server.","Preview",""]
+];
+document.getElementById('plist').innerHTML=P.map(([n,d,s,u])=>`<div class="p"><h3>${u?`<a href="${u}">${n}</a>`:n}</h3><p>${d}</p><span class="tag${s=='Available'?'':' pv'}">${s}</span></div>`).join('');
+const T=[["Nov 2026","Public launch of Tenketsu One on Windows, macOS, Linux and Android"],["Nov 2026","National finalist, Bharat Innovation Challenge"],["Dec 2026","Tenketsu OS, Kernel and Search released as previews"],["Dec 2026","Tenketsu Defender, Live Screen and Ghost Hands"],["2027","Organising a deep-tech hackathon at school"]];
+document.getElementById('tl').innerHTML=T.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+const c=document.getElementById('copy');
+c.onclick=()=>navigator.clipboard.writeText(document.getElementById('cmd').textContent).then(()=>{c.textContent='Copied';setTimeout(()=>c.textContent='Copy',1500)});
+}
 </script>
 </body>
 </html>
